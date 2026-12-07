@@ -1,16 +1,18 @@
 <template>
   <navbar />
-  <ClientOnly>
-    <Suspense>
-      <SearchContent />
-      <template #fallback>
-        <div class="search-loading">
-          <div class="search-loading-spinner"></div>
-          <p>搜索加载中...</p>
-        </div>
-      </template>
-    </Suspense>
-  </ClientOnly>
+  <main class="instance-search-layout">
+    <ClientOnly>
+      <Suspense>
+        <SearchContent />
+        <template #fallback>
+          <div class="search-loading">
+            <div class="search-loading-spinner"></div>
+            <p>搜索加载中...</p>
+          </div>
+        </template>
+      </Suspense>
+    </ClientOnly>
+  </main>
 </template>
 
 <script>
@@ -28,7 +30,7 @@ export default {
 };
 </script>
 
-<style>
+<style lang="scss">
 .search-loading {
   display: flex;
   flex-direction: column;
@@ -222,5 +224,151 @@ body {
 
 .ais-tab-item--active {
   color: #409eff;
+}
+
+.instance-search-layout {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding-top: var(--navbar-height) !important;
+  background: #fbfaf7;
+  color: #0e0f12;
+  font-family: var(--font-family);
+
+  .search-box-container {
+    box-sizing: border-box;
+    width: calc(100% - 48px);
+    max-width: 1008px;
+    margin: 32px auto 48px;
+    padding: 24px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-family: inherit;
+  }
+
+  .search-box {
+    width: 100%;
+    min-width: 0;
+    gap: 16px;
+  }
+
+  .ais-SearchBox {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .ais-SearchBox-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e8e6e1;
+    border-radius: 8px;
+    background: #fefcf8;
+    color: #0e0f12;
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .ais-SearchBox-input:focus {
+    border-color: #c8c9cc;
+    box-shadow: 0 0 0 3px rgb(14 15 18 / 6%);
+  }
+
+  .powered-by {
+    flex: none;
+    margin-left: 0;
+  }
+
+  .search-tabs { margin-top: 24px; }
+  .search-tabs .el-tabs__nav-wrap::after { background: #e8e6e1; }
+  .search-tabs .el-tabs__active-bar { background: #0e0f12; }
+
+  .ais-tab-item {
+    color: #5b606b;
+    font-size: 13.5px !important;
+    font-weight: 500;
+  }
+
+  .ais-tab-item--active {
+    color: #0e0f12;
+    font-weight: 600;
+  }
+
+  .refinement-list-item {
+    margin: 0 8px 8px 0;
+    padding: 7px 12px;
+    border: 1px solid #e8e6e1;
+    border-radius: 7px;
+    background: #f4f3ef;
+    color: #5b606b;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .refinement-list-item:hover,
+  .refinement-list-item--selected {
+    border-color: #c8c9cc;
+    background: #e8e7e4;
+    color: #0e0f12;
+  }
+
+  .ais-Hits-list { margin-top: 16px; }
+
+  .ais-Hits-item {
+    box-sizing: border-box;
+    width: 100% !important;
+    margin-bottom: 12px;
+    padding: 16px 20px;
+    border: 1px solid #e8e6e1;
+    border-radius: 10px;
+    background: #fefcf8;
+    box-shadow: none;
+  }
+
+  .ais-Hits-item p {
+    margin: 0 0 8px;
+    line-height: 1.5;
+  }
+
+  .ais-Hits-item a {
+    color: #0e0f12;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .content-snippet {
+    color: #5b606b;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 719px) {
+  .instance-search-layout {
+    padding-top: 96px !important;
+  }
+
+  .instance-search-layout .search-box-container {
+    width: calc(100% - 32px);
+    margin-top: 24px;
+    padding: 0;
+  }
+
+  .instance-search-layout .search-box {
+    flex-wrap: wrap;
+  }
+
+  .instance-search-layout .ais-SearchBox {
+    flex: 1 0 100%;
+  }
+
+  .instance-search-layout .powered-by {
+    margin-left: auto;
+  }
+
+  .instance-search-layout .ais-Hits-item {
+    padding: 14px;
+  }
 }
 </style>

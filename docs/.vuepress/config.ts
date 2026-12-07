@@ -127,7 +127,7 @@ export default defineUserConfig({
   base: '/',
   lang: 'zh-CN',
   title: 'IM 文档',
-  head: [['link', { rel: 'icon', href: '/logo.ico' }]],
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/shengwang-favicon.svg' }]],
   description: '即时通讯 IM 文档',
   shouldPrefetch: false,
   bundler: viteBundler({
