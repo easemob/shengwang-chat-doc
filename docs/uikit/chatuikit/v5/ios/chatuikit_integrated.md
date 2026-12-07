@@ -19,14 +19,14 @@
 
 ### （推荐）方法一：使用 Swift Package Manager 集成
 
-EaseChatUIKit 自 4.26.0 起提供 SPM 集成方式。请选用支持 SPM 的发布版本。
+EaseChatUIKit 自 5.1.0 起提供 SPM 集成方式。请选用支持 SPM 的发布版本。
 
 1. 在 Xcode 中打开项目，选择 **File > Add Package Dependencies…**。
 2. 在搜索框中输入仓库地址：[https://github.com/easemob/easemob-uikit-ios.git](https://github.com/easemob/easemob-uikit-ios.git)。
 3. 在 **Dependency Rule** 中选择 **Exact Version**，填入支持 SPM 的发布版本号，例如 `4.26.0`，然后点击 **Add Package**。如需使用其他版本，请先确认对应版本标签包含 `Package.swift`。
 4. 在包产品选择页面，将 **EaseChatUIKit** 添加到你的 App Target，然后点击 **Add Package**。等待 Xcode 完成依赖解析和下载。
 
-将 App Target 的最低部署版本设为 iOS 15.0 或以上，以满足 EaseChatUIKit 4.26.0 的 SPM 包要求。EaseChatUIKit 4.26.0 的 SPM 包依赖 IM SDK `4.22.1` 及以上的 4.x 版本，不包含 5.x。SPM 会根据包配置解析 IM SDK 等依赖；若项目已集成 IM SDK，请确认版本兼容，并避免重复引入。
+将 App Target 的最低部署版本设为 iOS 15.0 或以上，以满足 EaseChatUIKit 5.1.0 的 SPM 包要求。EaseChatUIKit 5.1.0 的 SPM 包依赖 IM SDK `5.1.0` 及以上的 5.x 版本。SPM 会根据包配置解析 IM SDK 等依赖；若项目已集成 IM SDK，请确认版本兼容，并避免重复引入。
 
 ### 方法二：使用 CocoaPods 集成（即将废弃）
 

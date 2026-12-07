@@ -1,5 +1,19 @@
 # iOS 单群聊 UIKit 更新日志
 
+## 5.1.0
+
+本版本在 2026 年 9 月 24 日发布。
+
+修复 iOS 27 下的导航界面适配问题，新增 Swift Package Manager（SPM）集成支持。
+
+## v5.0.0
+
+该版本在 2026 年 8 月 12 日发布。
+
+移除自动登录。
+
+关于 SDK 5.0.0 的功能和 API 变化，详见 [SDK 5.0.0 更新日志](/document/ios/releasenote.html#v5-0-0-dev-2026-8-12) 和 [即时通讯 IM iOS SDK 4.x 到 5.x 迁移指南](/document/ios/migration_guide.html)
+
 ## v4.26.0
 
 该版本在 2026 年 10 月 29 日发布。
