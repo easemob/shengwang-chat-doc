@@ -79,9 +79,14 @@ const allOptions = [
 const platform = ref("android");
 const kitType = ref("chatuikit");
 const kitVersion = ref("v2");
-const options = computed(() => kitVersion.value === 'v4'
-  ? allOptions.filter(group => group.label === '平台')
-  : allOptions);
+const options = computed(() => {
+  if (kitVersion.value === 'v5') {
+    return [{ label: '平台', options: allOptions[0].options.filter(item => item.value !== 'web') }];
+  }
+  return kitVersion.value === 'v4'
+    ? allOptions.filter(group => group.label === '平台')
+    : allOptions;
+});
 const platformIcon = computed(
   () => PLATFORM_ICON_MAP[platform.value]?.icon
 );
@@ -99,7 +104,7 @@ watch(
       const splitRoute = currentPath.split("/");
       if (splitRoute[1] === "docs") splitRoute.splice(1, 1);
       kitType.value = splitRoute[2];
-      if (kitType.value === "chatuikit" && ["v2", "v4"].includes(splitRoute[3])) {
+      if (kitType.value === "chatuikit" && ["v2", "v4", "v5"].includes(splitRoute[3])) {
         kitVersion.value = splitRoute[3];
         platform.value = splitRoute[4];
       } else {

@@ -9,6 +9,7 @@ const sdkV5 = roots('/document/', ['android', 'ios', 'web', 'harmonyos', 'flutte
 const sdkV4 = [...roots('/v4/', ['android', 'ios', 'web', 'harmonyos', 'applet', 'flutter', 'react-native']),
   ...roots('/document/', ['unity'])]
 const chatV4 = roots('/uikit/chatuikit/v4/', ['android', 'ios', 'web'])
+const chatV5 = roots('/uikit/chatuikit/v5/', ['android', 'ios'])
 const chatV2 = roots('/uikit/chatuikit/v2/', ['android', 'ios', 'web', 'flutter', 'react-native'])
 const callKit = roots('/callkit/', ['android', 'ios', 'web'])
 const services = ['/docs/value-added/translation']
@@ -16,14 +17,15 @@ const landingSidebars: Record<string, { fallback: string; allowed: string[] }> =
   '/docs/sdk/': { fallback: sdkV5[0], allowed: [...sdkV5, ...sdkV4] },
   '/docs/sdk/v5.html': { fallback: sdkV5[0], allowed: sdkV5 },
   '/docs/sdk/v4.html': { fallback: sdkV4[0], allowed: sdkV4 },
-  '/docs/uikit/': { fallback: chatV4[0], allowed: [...chatV4, ...chatV2] },
-  '/docs/uikit/chatuikit/': { fallback: chatV4[0], allowed: [...chatV4, ...chatV2] },
+  '/docs/uikit/': { fallback: chatV5[0], allowed: [...chatV5, ...chatV4, ...chatV2] },
+  '/docs/uikit/chatuikit/': { fallback: chatV5[0], allowed: [...chatV5, ...chatV4, ...chatV2] },
+  '/docs/uikit/chatuikit/v5/': { fallback: chatV5[0], allowed: chatV5 },
   '/docs/uikit/chatuikit/v4/': { fallback: chatV4[0], allowed: chatV4 },
   '/docs/uikit/chatuikit/v2/': { fallback: chatV2[0], allowed: chatV2 },
   '/docs/callkit/': { fallback: callKit[0], allowed: callKit },
   '/docs/value-added/': { fallback: services[0], allowed: services },
 }
-const platformRoots = [...sdkV5, ...sdkV4, ...chatV4, ...chatV2, ...callKit]
+const platformRoots = [...sdkV5, ...sdkV4, ...chatV5, ...chatV4, ...chatV2, ...callKit]
 export const getPlatformSidebarRoot = (path: string): string | null =>
   platformRoots.find(root => withDocsPath(path).startsWith(root)) ?? null
 export const getValueAddedSidebarRoot = (path: string): string | null =>

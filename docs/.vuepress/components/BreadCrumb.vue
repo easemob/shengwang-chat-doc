@@ -145,29 +145,31 @@ const getCustomBreadcrumb = (path: string): BreadcrumbItem[] | null => {
   }
 
   if (path === '/uikit/') return [home, uikitHome]
-  if (path === '/uikit/chatuikit/' || /^\/uikit\/chatuikit\/v[24]\/$/.test(path)) {
+  if (path === '/uikit/chatuikit/') {
     return [home, uikitHome, { title: '单群聊 UIKit', path: '/uikit/chatuikit/' }]
   }
 
-  const singleChatVersionMatch = path.match(/^\/uikit\/chatuikit\/(v[124])$/)
+  const singleChatVersionMatch = path.match(/^\/uikit\/chatuikit\/(v[245])\/?$/)
   if (singleChatVersionMatch) {
     return [
       home,
       uikitHome,
       { title: '单群聊 UIKit', path: '/uikit/chatuikit/' },
+      { title: singleChatVersionMatch[1].toUpperCase(), path: `/uikit/chatuikit/${singleChatVersionMatch[1]}/` },
     ]
   }
 
-  const singleChatMatch = path.match(/^\/uikit\/chatuikit\/(?:v[24]\/)?([^/]+)(?:\/|$)/)
+  const singleChatMatch = path.match(/^\/uikit\/chatuikit\/(?:v[245]\/)?([^/]+)(?:\/|$)/)
   if (singleChatMatch && singleChatUIKitPlatforms.has(singleChatMatch[1])) {
     const platform = singleChatMatch[1]
-    const version = path.match(/^\/uikit\/chatuikit\/(v[24])\//)?.[1] ?? 'v4'
+    const version = path.match(/^\/uikit\/chatuikit\/(v[245])\//)?.[1] ?? 'v4'
     const platformPath = `/uikit/chatuikit/${version}/${platform}/`
     return withCurrentPage(
       [
         home,
         uikitHome,
         { title: '单群聊 UIKit', path: '/uikit/chatuikit/' },
+        { title: version.toUpperCase(), path: `/uikit/chatuikit/${version}/` },
         { title: platformLabels[platform], path: platformPath },
       ],
       path,

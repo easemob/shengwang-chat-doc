@@ -8,6 +8,7 @@ import { LEGACY_SDK_SIDEBAR } from "./legacy-sdk";
 import {
   CHAT_UIKIT_SIDEBAR,
   CHAT_UIKIT_V4_SIDEBAR,
+  CHAT_UIKIT_V5_SIDEBAR,
   CHATROOM_UIKIT_SIDEBAR,
 } from "./uikit";
 
@@ -18,8 +19,9 @@ export const zhSidebar = sidebar({
   "/docs/sdk/": DOC_V5_SIDEBAR["/docs/document/android/"],
   "/docs/sdk/v5.html": DOC_V5_SIDEBAR["/docs/document/android/"],
   "/docs/sdk/v4.html": DOC_SIDEBAR["/docs/v4/android/"],
-  "/docs/uikit/": CHAT_UIKIT_V4_SIDEBAR["/docs/uikit/chatuikit/v4/android/"],
-  "/docs/uikit/chatuikit/": CHAT_UIKIT_V4_SIDEBAR["/docs/uikit/chatuikit/v4/android/"],
+  "/docs/uikit/": CHAT_UIKIT_V5_SIDEBAR["/docs/uikit/chatuikit/v5/android/"],
+  "/docs/uikit/chatuikit/": CHAT_UIKIT_V5_SIDEBAR["/docs/uikit/chatuikit/v5/android/"],
+  "/docs/uikit/chatuikit/v5/": CHAT_UIKIT_V5_SIDEBAR["/docs/uikit/chatuikit/v5/android/"],
   "/docs/uikit/chatuikit/v4/": CHAT_UIKIT_V4_SIDEBAR["/docs/uikit/chatuikit/v4/android/"],
   "/docs/uikit/chatuikit/v2/": CHAT_UIKIT_SIDEBAR["/docs/uikit/chatuikit/v2/android/"],
   "/docs/callkit/": CALL_KIT_SIDEBAR["/docs/callkit/android/"],
@@ -158,5 +160,6 @@ export const zhSidebar = sidebar({
   ...LEGACY_SDK_SIDEBAR,
   ...CHAT_UIKIT_SIDEBAR,
   ...CHAT_UIKIT_V4_SIDEBAR,
+  ...CHAT_UIKIT_V5_SIDEBAR,
   ...CHATROOM_UIKIT_SIDEBAR,
 });
