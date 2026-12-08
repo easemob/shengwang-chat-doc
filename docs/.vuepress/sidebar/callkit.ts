@@ -26,7 +26,7 @@ const callKitSidebar = [
   { type: "separator" } as any,
   { text: "CallKit 架构", link: "architecture.html" },
   { text: "集成 CallKit", link: "integration.html" },
-  { text: "自有 RTC 凭证", link: "call_token_provider.html" },
+  { text: "RTC 凭证管理", link: "rtc_credential_management.html", except: ["ios"] },
   { text: "自有 RTC 凭证", link: "call_token_provider.html", only: ["ios"] },
   { text: "权限", link: "permission.html", only: ["android"] },
   { text: "使用 LiveCommunicationKit", link: "livecommunicationkit.html", only: ["ios"]},
@@ -52,7 +52,7 @@ function buildCallKitSidebar(version: "v4" | "v5") {
         handleSidebarItem(
           platform,
           version === "v4" && platform === "ios" && sidebar.link === "call_token_provider.html"
-            ? { ...sidebar, text: "RTC 凭证管理" }
+            ? { ...sidebar, text: "RTC 凭证管理", link: "rtc_credential_management.html" }
             : sidebar,
           docPath,
           `callkit/${version}`
