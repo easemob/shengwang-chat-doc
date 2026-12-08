@@ -32,7 +32,7 @@ starter:
         link: /docs/uikit/chatuikit/v5/android/chatuikit_overview.html
         text: UIKit
       - icon: /guide/callkit.svg
-        link: /docs/callkit/android/beginner_guide.html
+        link: /docs/callkit/v5/android/beginner_guide.html
         text: CallKit
   - title: SDK 快速开始
     desc: 选择合适的 SDK 构建即时通讯应用，点击快速开始按钮快速实现即时通讯消息收发。
@@ -111,20 +111,20 @@ starter:
     desc: 选择 CallKit 构建音视频功能，点击各客户端按钮了解 CallKit 主要功能介绍。
     platform:
       - icon: /sdk/android.svg
-        link: /docs/callkit/android/product_overview.html
+        link: /docs/callkit/v5/android/product_overview.html
         text: Android
       - icon: /sdk/iOS.svg
-        link: /docs/callkit/ios/product_overview.html
+        link: /docs/callkit/v5/ios/product_overview.html
         text: iOS
       - icon: /sdk/web.svg
-        link: /docs/callkit/web/product_overview.html
+        link: /docs/callkit/v4/web/product_overview.html
         text: Web
   - title: 增值服务
     # desc: 选择合适的增值服务构建消息翻译、实时音视频、即时推送等功能，点击对应按钮了解主要功能介绍。
     desc: 选择合适的增值服务构建消息翻译、实时音视频等功能，点击对应按钮了解主要功能介绍。
     platform:
       - icon: /sdk/video.svg
-        link: /docs/callkit/android/product_overview.html
+        link: /docs/callkit/v5/android/product_overview.html
         text: 实时音视频
       # - icon: /sdk/instant.svg
       #   link: /docs/value-added/push/push_overview.html

@@ -31,14 +31,14 @@ CallKit 是一套基于即时通讯 IM（基于 IM 4.16.0 及以上）和声网 
 
 #### （推荐）方式一：通过 Swift Package Manager 集成
 
-EaseCallUIKit 自 4.26.1 起提供 SPM 集成方式。请选用支持 SPM 的发布版本。
+EaseCallUIKit 自 **5.1.0** 起支持 Swift Package Manager（SPM）集成。使用 SPM 时，请选择 5.1.0 或以上版本；5.0.0 不支持该方式。
 
 1. 在 Xcode 中打开项目，选择 **File > Add Package Dependencies…**。
 2. 在搜索框中输入仓库地址：[https://github.com/easemob/easemob-callkit-iOS](https://github.com/easemob/easemob-callkit-iOS)。
-3. 在 **Dependency Rule** 中选择 **Exact Version**，填入支持 SPM 的发布版本号，例如 `4.26.1`，然后点击 **Add Package**。如需使用其他版本，请先确认对应版本标签包含 `Package.swift`。
+3. 在 **Dependency Rule** 中选择 **Exact Version**，填入支持 SPM 的发布版本号，例如 `5.1.0`，然后点击 **Add Package**。如需使用其他版本，请先确认对应版本标签包含 `Package.swift`。
 4. 在包产品选择页面，将 **EaseCallUIKit** 添加到你的 App Target，然后点击 **Add Package**。等待 Xcode 完成依赖解析和下载。
 
-EaseCallUIKit 4.26.1 的 SPM 包依赖 IM SDK `4.26.0` 和 RTC SDK `4.6.2`。SPM 会根据所选版本的包配置解析这些依赖。若项目已集成这些 SDK，请确认版本与 CallKit 的依赖要求兼容，并避免通过不同方式重复引入。
+SPM 会根据所选 CallKit 版本的 `Package.swift` 自动解析 IM SDK 和 RTC SDK 依赖。若项目已集成这些 SDK，请确认版本与 CallKit 的依赖要求兼容，并避免通过不同方式重复引入。
 
 #### 方式二：通过 CocoaPods 远程安装（即将废弃）
 

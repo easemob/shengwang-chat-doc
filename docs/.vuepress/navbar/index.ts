@@ -46,20 +46,40 @@ export const zhNavbar = navbar([
     text: 'CallKit',
     children: [
       {
-        text: 'Android',
-        icon: '/icon-Android.svg',
-        link: '/docs/callkit/android/beginner_guide.html'
+        text: 'V5',
+        children: [
+          {
+            text: 'Android',
+            icon: '/icon-Android.svg',
+            link: '/docs/callkit/v5/android/beginner_guide.html'
+          },
+          {
+            text: 'iOS',
+            icon: '/icon-iOS.svg',
+            link: '/docs/callkit/v5/ios/beginner_guide.html'
+          }
+        ]
       },
       {
-        text: 'iOS',
-        icon: '/icon-iOS.svg',
-        link: '/docs/callkit/ios/beginner_guide.html'
-      },
-      {
-        text: 'Web',
-        icon: '/icon-web.svg',
-        link: '/docs/callkit/web/beginner_guide.html'
-      },
+        text: 'V4',
+        children: [
+          {
+            text: 'Android',
+            icon: '/icon-Android.svg',
+            link: '/docs/callkit/v4/android/beginner_guide.html'
+          },
+          {
+            text: 'iOS',
+            icon: '/icon-iOS.svg',
+            link: '/docs/callkit/v4/ios/beginner_guide.html'
+          },
+          {
+            text: 'Web',
+            icon: '/icon-web.svg',
+            link: '/docs/callkit/v4/web/beginner_guide.html'
+          }
+        ]
+      }
     ]
   },
   {

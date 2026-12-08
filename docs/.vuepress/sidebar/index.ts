@@ -24,7 +24,9 @@ export const zhSidebar = sidebar({
   "/docs/uikit/chatuikit/v5/": CHAT_UIKIT_V5_SIDEBAR["/docs/uikit/chatuikit/v5/android/"],
   "/docs/uikit/chatuikit/v4/": CHAT_UIKIT_V4_SIDEBAR["/docs/uikit/chatuikit/v4/android/"],
   "/docs/uikit/chatuikit/v2/": CHAT_UIKIT_SIDEBAR["/docs/uikit/chatuikit/v2/android/"],
-  "/docs/callkit/": CALL_KIT_SIDEBAR["/docs/callkit/android/"],
+  "/docs/callkit/": CALL_KIT_SIDEBAR["/docs/callkit/v5/android/"],
+  "/docs/callkit/v5/": CALL_KIT_SIDEBAR["/docs/callkit/v5/android/"],
+  "/docs/callkit/v4/": CALL_KIT_SIDEBAR["/docs/callkit/v4/android/"],
   "/docs/value-added/": TRANSLATION_SIDEBAR,
   "/docs/product/": [
     { text: "产品动态", link: "product_dynamics.html" },

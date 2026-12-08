@@ -51,7 +51,7 @@ const PLATFORM_ICON_MAP = {
   }
 };
 
-const options = [
+const allOptions = [
   {
     label: "平台",
     options: [
@@ -72,6 +72,11 @@ const options = [
 ];
 
 const platform = ref("android");
+const kitVersion = ref("v5");
+const options = computed(() => [{
+  ...allOptions[0],
+  options: allOptions[0].options.filter(item => kitVersion.value !== 'v5' || item.value !== 'web'),
+}]);
 const platformIcon = computed(
   () => PLATFORM_ICON_MAP[platform.value]?.icon
 );
@@ -88,7 +93,8 @@ watch(
     if (currentPath.indexOf("/callkit") == 0 || currentPath.indexOf("/docs/callkit") == 0) {
       const splitRoute = currentPath.split("/");
       if (splitRoute[1] === "docs") splitRoute.splice(1, 1);
-      platform.value = splitRoute[2];
+      kitVersion.value = splitRoute[2];
+      platform.value = splitRoute[3];
     }
   },
   { immediate: true }
@@ -100,19 +106,19 @@ const onChange = (platform) => {
     .filter(
       (item) =>
         item.hasOwnProperty("name") &&
-        item?.path.indexOf(`/docs/callkit/${platform}`) == 0
+        item?.path.indexOf(`/docs/callkit/${kitVersion.value}/${platform}/`) == 0
     )
     .map((item) => item.path);
 
   let newPath = getCurrentPath().split("/");
   if (newPath[1] !== "docs") newPath.splice(1, 0, "docs");
-  newPath[3] = platform;
+  newPath[4] = platform;
   const nextPathPath = newPath.join("/");
 
   if (nextPlatformDocRouters.indexOf(nextPathPath) > -1) {
     router.push(nextPathPath);
   } else {
-    router.push(`/docs/callkit/${platform}/product_overview.html`);
+    router.push(`/docs/callkit/${kitVersion.value}/${platform}/product_overview.html`);
   }
 };
 </script>

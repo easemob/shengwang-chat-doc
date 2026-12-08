@@ -178,21 +178,24 @@ const getCustomBreadcrumb = (path: string): BreadcrumbItem[] | null => {
   }
 
   if (path === '/callkit/') return [home, callKitHome]
-  if (path === '/callkit/v4' || path === '/callkit/v2') {
-    return [home, callKitHome]
+  const callKitVersionMatch = path.match(/^\/callkit\/(v[45])\/?$/)
+  if (callKitVersionMatch) {
+    const version = callKitVersionMatch[1]
+    return [home, callKitHome, { title: version.toUpperCase(), path: `/callkit/${version}/` }]
   }
 
-  const callKitMatch = path.match(/^\/callkit\/([^/]+)(?:\/|$)/)
+  const callKitMatch = path.match(/^\/callkit\/(v[45])\/([^/]+)(?:\/|$)/)
   if (
     callKitMatch &&
-    callKitPlatforms.has(callKitMatch[1])
+    callKitPlatforms.has(callKitMatch[2])
   ) {
-    const platform = callKitMatch[1]
-    const platformPath = `/callkit/${platform}/`
+    const [, version, platform] = callKitMatch
+    const platformPath = `/callkit/${version}/${platform}/`
     return withCurrentPage(
       [
         home,
         callKitHome,
+        { title: version.toUpperCase(), path: `/callkit/${version}/` },
         { title: platformLabels[platform], path: platformPath },
       ],
       path,
