@@ -6,7 +6,7 @@ export const zhNavbar = navbar([
     text: 'UIKit',
     children: [
       {
-        text: 'V5',
+        text: '平台',
         children: [
           {
             text: 'Android',
@@ -17,21 +17,6 @@ export const zhNavbar = navbar([
             text: 'iOS',
             icon: '/icon-iOS.svg',
             link: '/docs/uikit/chatuikit/v5/ios/beginner_guide.html'
-          }
-        ]
-      },
-      {
-        text: 'V4',
-        children: [
-          {
-            text: 'Android',
-            icon: '/icon-Android.svg',
-            link: '/docs/uikit/chatuikit/v4/android/beginner_guide.html'
-          },
-          {
-            text: 'iOS',
-            icon: '/icon-iOS.svg',
-            link: '/docs/uikit/chatuikit/v4/ios/beginner_guide.html'
           },
           {
             text: 'Web',
@@ -46,7 +31,7 @@ export const zhNavbar = navbar([
     text: 'CallKit',
     children: [
       {
-        text: 'V5',
+        text: '平台',
         children: [
           {
             text: 'Android',
@@ -57,21 +42,6 @@ export const zhNavbar = navbar([
             text: 'iOS',
             icon: '/icon-iOS.svg',
             link: '/docs/callkit/v5/ios/beginner_guide.html'
-          }
-        ]
-      },
-      {
-        text: 'V4',
-        children: [
-          {
-            text: 'Android',
-            icon: '/icon-Android.svg',
-            link: '/docs/callkit/v4/android/beginner_guide.html'
-          },
-          {
-            text: 'iOS',
-            icon: '/icon-iOS.svg',
-            link: '/docs/callkit/v4/ios/beginner_guide.html'
           },
           {
             text: 'Web',
