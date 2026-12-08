@@ -49,7 +49,14 @@ function buildCallKitSidebar(version: "v4" | "v5") {
   callKitPlatformList.forEach((platform) => {
     const sidebarItems = callKitSidebar
       .map((sidebar) =>
-        handleSidebarItem(platform, sidebar, docPath, `callkit/${version}`)
+        handleSidebarItem(
+          platform,
+          version === "v4" && platform === "ios" && sidebar.link === "rtc_credential_management.html"
+            ? { ...sidebar, text: "RTC 凭证管理" }
+            : sidebar,
+          docPath,
+          `callkit/${version}`
+        )
       )
       .filter((s) => s);
     result[`/docs/callkit/${version}/${platform}/`] = sidebarItems;

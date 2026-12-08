@@ -218,3 +218,70 @@ CallKitManager.shared.cleanUserDefaults()
 - **确保系统来电接听前能获取凭证**：使用 VoIP 或 LiveCommunicationKit 时，CallKit 会在接听系统来电前获取 RTC 凭证。若 `getRTCToken(withChannel:)` 失败，接听也会失败。
 - **用户 ID 映射与资料获取各有用途**：`getRelations(rtc:)` 仅负责将 RTC uid 映射为 IM `userId`；头像和昵称仍通过原有的 `CallUserProfileProvider` 获取。
 - **区分本地调试与正式接入**：本地调试时，可在示例项目的 `PublicDefines.swift` 中临时填写 `agoraAppId`、`agoraRTCUid` 和 `agoraRTCToken`。正式上线前，必须改为从应用服务端获取 Token 和用户 ID 映射。
+
+## 常见问题
+
+### 初始化时提示 RTC App ID 为空，如何处理？
+
+使用 `CallTokenProvider` 时，请检查 `getAppId()` 是否返回非空、有效的声网 RTC App ID，不能使用 IM AppKey 代替。CallKit 会在调用 `setup(config, tokenProvider:)` 时读取该值并创建 RTC 引擎，不会回退到 IM SDK 获取 App ID。
+
+如果提示 `App ID is not set`，请检查是否先通过默认方式 `setup(config)` 初始化了 CallKit。如需使用 Provider，请按本文的初始化顺序接入。同一 RTC 引擎生命周期内，`getAppId()` 的返回值必须保持不变。
+
+### 收到凭证无效或 UID 为 0 的错误，如何排查？
+
+收到 `RTC credential source returned an invalid credential` 或 `RTC credential source returned UID 0` 时，请检查 `getRTCToken(withChannel:)` 返回的 `CallRTCTokenInfo`：
+
+- `uid` 必须大于 `0`。
+- `token` 必须为非空字符串，除非已将 `CallKitConfig.disableRTCTokenValidation` 设为 `true`。
+- `expiration` 必须为以秒为单位的 Unix 时间戳；`0` 表示不过期，大于 `0` 时必须晚于当前时间，不能填写剩余有效秒数或毫秒时间戳。
+
+配置 Provider 后，RTC 凭证由 Provider 提供。如果方法抛出错误或返回无效数据，CallKit 不会改为向 IM SDK 请求凭证。请同时检查业务接口的鉴权、网络响应和数据解析结果。
+
+### 能发送通话邀请，但无法加入 RTC 频道，如何处理？
+
+IM 通话信令与 RTC 入会使用不同的凭证。能发送邀请并不代表 RTC 凭证有效，请逐项检查：
+
+- 签发 Token 使用的 RTC App ID 与 `getAppId()` 返回的 App ID 是否一致。
+- 签发 Token 使用的 uid 与 `CallRTCTokenInfo.uid` 是否一致。
+- Token 是否仍在实际有效期内，`expiration` 是否与服务端签发结果一致。
+- Token 是否为对所有频道有效的应用级 Token。当前 `getRTCToken(withChannel:)` 的 `channelName` 固定为 `nil`，不要签发仅对某个频道有效的 Token。
+
+### 已有声网 RTC 项目，如何接入 CallKit？
+
+通过 `getAppId()` 返回原声网项目的 RTC App ID，通过 `getRTCToken(withChannel:)` 返回应用服务端签发的 RTC Token 和 uid，并通过 `getRelations(rtc:)` 返回 RTC uid 到 IM userId 的映射。然后使用 `setup(config, tokenProvider:)` 初始化 CallKit。
+
+IM SDK 仍负责 IM 登录和通话信令。不要将 RTC Token 用于 IM 登录，也不要将 IM 用户 Token 作为 RTC Token。声网 App 证书应保存在应用服务端。
+
+### 多人通话中头像、昵称不正确，或出现 `uid-N` 占位符、重复用户，如何排查？
+
+先检查 `getRelations(rtc:)` 返回的字典是否包含所有请求的 RTC uid，并确保每个 uid 对应正确的 IM userId。字典的键为 `UInt32`，值为非空的 `String`；uid 为 `0` 或 userId 为空的映射会被丢弃。再检查 `CallUserProfileProvider` 是否能根据这些 IM userId 返回正确的头像和昵称。
+
+**使用 Provider 时，缺失的映射不会回退到 IM SDK 查询。** 解析失败的 uid 会被缓存 30 秒，其间不再重复请求；修复服务端映射后，需要在该时间过后再次触发解析。出现 `uid-N` 占位符或重复用户时，应优先检查映射是否缺失、错误或前后不一致。
+
+### 通话过程中 Token 续期失败，或加入频道后很快断连，如何处理？
+
+对于非空 Token 且 `expiration > 0` 的凭证，CallKit 会按过期时间调度续期，通常在过期前约 5 分钟调用 `getRTCToken(withChannel:)`。RTC SDK 的 Token 即将过期回调也会触发凭证刷新；这与 CallKit 的定时续期是不同的触发方式。
+
+请确保 Provider 及时返回新的有效 Token，并保持 uid 不变。续期请求若重复返回原 Token，会被视为未完成更新；如果原凭证仍未过期，CallKit 可暂时继续使用原凭证，但这不代表续期成功。Token 已过期时，CallKit 会获取新凭证并尝试重新加入频道。
+
+请检查服务端签发结果、网络请求和实际错误日志。不要通过修改 `expiration` 将已过期的 Token 标记为有效；`expiration = 0` 也不会使 RTC 服务端判定已过期的 Token 重新有效。
+
+### 更换 RTC App ID 或 Provider 后配置未生效，如何处理？
+
+RTC 引擎创建后，不能直接更换 App ID、Provider 实例或凭证来源。再次调用 `setup(config, tokenProvider:)` 尝试切换时，方法会直接返回，并记录 `RTC credential source cannot switch after the RTC engine is created`。
+
+请在应用启动时确定配置。如需调整，建议结束通话后重启应用，并在 RTC 引擎创建前完成新的初始化。仅调用 `hangup()` 或 `cleanUserDefaults()` 不会销毁 RTC 引擎，不能据此切换配置。
+
+### 切换 IM 账号后出现 Token 失效或 UID 变化，如何处理？
+
+切换账号前，请结束当前通话，并在登出流程中调用 `CallKitManager.shared.cleanUserDefaults()` 清理凭证和用户映射缓存。新账号登录后，Provider 应按当前 IM userId 获取对应的 RTC 凭证，不能复用上一个账号的 Token 或 uid。
+
+同一用户续期时必须保持 uid 一致，否则会收到 `RTC provider returned a different UID while renewing`。不同 IM 账号可以使用各自的 uid。
+
+`cleanUserDefaults()` 用于清理缓存，不会释放 RTC 引擎或移除 Provider。如需完全释放 CallKit 资源，可调用 `tearDown()`；之后再次使用 CallKit 前，需要重新初始化并配置 Provider、用户资料提供者及监听器。
+
+### 收到凭证请求与当前通话不匹配的错误，如何处理？
+
+`RTC credential request no longer matches the active call` 表示异步请求返回时，其所属的 App ID、IM 账号、通话或请求状态已发生变化，结果不能再用于当前场景。例如，请求期间切换了账号、结束了原通话，或较新的凭证请求已取代旧请求。
+
+请检查 Provider 是否始终按当前登录用户获取凭证，并正确处理请求取消和账号切换。不要将旧请求的结果写回当前账号的缓存，也不要将这类错误一律当作 Token 过期或 uid 变化；应结合错误信息分别排查。
