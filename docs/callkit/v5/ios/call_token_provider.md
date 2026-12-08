@@ -60,18 +60,7 @@ public protocol CallTokenProvider: AnyObject {
 
 ## 接入步骤
 
-### 1. 初始化 IM SDK
-
-使用声网控制台获取的 IM App ID 初始化 IM SDK。自有 RTC 项目的 App ID 由后续的 `getAppId()` 提供，不要将其填入 IM `Options`。
-
-```swift
-let imAppId = "YOUR_IM_APP_ID"
-let option = ChatSDKOptions(appId: imAppId)
-option.enableConsoleLog = true
-ChatClient.shared().initializeSDK(with: option)
-```
-
-### 2. 实现 CallTokenProvider
+### 1. 实现 CallTokenProvider
 
 在 Provider 中返回声网 RTC App ID，并从应用服务端获取 RTC Token 和用户 ID 映射。**声网 App 证书必须保存在服务端，不能写入客户端。**
 
@@ -162,7 +151,7 @@ final class ExampleCallTokenProvider: CallTokenProvider {
 
 该示例会将网络请求和数据解析错误向上抛出。服务端应返回符合 [CallRTCTokenInfo](#callrtctokeninfo) 要求的凭证；续期时应返回新的有效 Token，并保持 uid 不变。
 
-### 3. 初始化 CallKit
+### 2. 初始化 CallKit
 
 创建 Provider 后，通过 `setup(config, tokenProvider:)` 初始化 CallKit。请在应用启动时完成此步骤，避免先调用默认的 `setup(config)`。
 
@@ -176,7 +165,7 @@ CallKitManager.shared.setup(config, tokenProvider: tokenProvider)
 
 如需设置用户资料提供者或通话事件监听器，仍可使用原有的 `profileProvider` 和 `addListener(_:)` API。
 
-### 4. 登录 IM 并发起通话
+### 3. 登录 IM 并发起通话
 
 使用 IM 用户 Token 登录 IM。IM 用户 Token 与 RTC Token 用途不同：前者用于 IM 登录，后者由 `CallTokenProvider` 在加入 RTC 频道或续期等需要凭证时按需提供，无需在 IM 登录代码中手动请求。
 
@@ -201,7 +190,7 @@ CallKitManager.shared.call(with: peerUserId, type: .singleAudio)
 CallKitManager.shared.groupCall(groupId: groupId)
 ```
 
-### 5. 登出时清理缓存
+### 4. 登出时清理缓存
 
 登出 IM 时，调用以下方法清理 CallKit 的本地缓存：
 
