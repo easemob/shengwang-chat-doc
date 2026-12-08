@@ -116,7 +116,7 @@ CallKit 初始化包括如下步骤：
 ```swift
     //已经集成了即时通讯 IM SDK 即已经 import HyphenateChat
     private func setupCallKit() {
-        let options = EMOptions(appid: appID)
+        let options = EMOptions(appId: "YOUR_IM_APP_ID")
         #if DEBUG
         options.apnsCertName = "Your_APNS_Developer"
         options.pushKitCertName = "YourVoipDev"
@@ -138,7 +138,7 @@ CallKit 初始化包括如下步骤：
 ```swift
     //没有集成即时通讯 IM SDK，只想使用 CallKit
     private func setupCallKit() {
-        let options = ChatSDKOptions(appid: appID)
+        let options = ChatSDKOptions(appId: "YOUR_IM_APP_ID")
         #if DEBUG
         options.apnsCertName = "Your_APNS_Developer"
         options.pushKitCertName = "YourVoipDev"

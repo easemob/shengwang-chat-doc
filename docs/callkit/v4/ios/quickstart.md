@@ -94,7 +94,7 @@ import EaseCallUIKit
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
-        let option = ChatSDKOptions(appid: "your app ID")//首先需要初始化 IM SDK，替换你的 app ID
+        let option = ChatSDKOptions(appId: "YOUR_IM_APP_ID") // 替换为你的 IM App ID，初始化 IM SDK。
         option.enableConsoleLog = true//开启日志
         option.isAutoLogin = false//此处只是示例项目，真实使用时参考 IM Demo源码，自动登录更方便
         ChatClient.shared().initializeSDK(with: option)//初始化SDK

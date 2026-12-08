@@ -1,6 +1,6 @@
 # 快速开始
 
-利用CallKit（基于即时通讯 IM SDK V4.16.0 或以上版本），你可以轻松实现一对一通话和群组通话功能。本文介绍如何快速实现发起音视频通话。
+利用 CallKit，你可以轻松实现一对一通话和群组通话功能。本文介绍如何快速实现发起音视频通话。
 
 ## 开发环境要求
 
@@ -82,7 +82,7 @@ pod install
 你可以在应用程序加载时或使用前初始化 CallKit：
 1. 初始化 IM SDK。CallKit 基于即时通讯 IM 作为信令通道，因此需先初始化 IM SDK。
    - 填入你的应用的 App ID。
-   - 设置即时通讯 IM SDK 中的一些选项（`ChatSDKOptions` 类），例如，开启 Console 日志和是否自动登录。建议在正式环境中开启自动登录，可参考 [GitHub](https://github.com/easemob/easemob-demo-ios) 或 [Gitee](https://gitee.com/easemob-code/easemob-demo-ios) 上的 IM Demo 源码。  
+   - 设置即时通讯 IM SDK 中的一些选项（`ChatSDKOptions` 类），例如，开启 Console 日志。
 2. 初始化 CallKit。
 
 在整个应用生命周期中，初始化一次即可。
@@ -94,9 +94,8 @@ import EaseCallUIKit
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
-        let option = ChatSDKOptions(appid: "your app ID")//首先需要初始化 IM SDK，替换你的 app ID
+        let option = ChatSDKOptions(appId: "YOUR_IM_APP_ID") // 替换为你的 IM App ID，初始化 IM SDK。
         option.enableConsoleLog = true//开启日志
-        option.isAutoLogin = false//此处只是示例项目，真实使用时参考 IM Demo源码，自动登录更方便
         ChatClient.shared().initializeSDK(with: option)//初始化SDK
         CallKitManager.shared.setup()//初始化EaseCallUIKit
         return true

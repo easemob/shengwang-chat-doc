@@ -1,6 +1,6 @@
 # 快速开始
 
-利用CallKit（基于 IM 4.16.0 或以上版本），你可以轻松实现一对一通话和群组通话功能。本文介绍如何快速实现发起音视频通话。
+利用 CallKit，你可以轻松实现一对一通话和群组通话功能。本文介绍如何快速实现发起音视频通话。
 
 ## 推荐环境
 
@@ -66,7 +66,7 @@ dependencyResolutionManagement {
 ```kotlin
 dependencies {
     ...
-    implementation("io.hyphenate:chat-call-kit:4.16.0")
+    implementation("io.hyphenate:chat-call-kit:5.0.0")
 }
 ```
 
@@ -127,12 +127,12 @@ android.enableJetifier=true
 
 1. 打开 `app/src/main/res/values/strings.xml` 文件，替换为如下内容。
 
-你需要将 **app_key** 替换为你申请的 App ID,**user_name** 替换为你的用户名,**token** 替换为你用户名对应的token。
+将 `app_id` 的值替换为你在声网控制台获取的 IM App ID，`user_name` 的值替换为你的用户 ID，`token` 的值替换为该用户对应的 IM Token。
 
 ```xml
 <resources>
     <string name="app_name">CallKitQuickstart</string>
-    <string name="app_id">app_ID</string>
+    <string name="app_id">YOUR_IM_APP_ID</string>
     <string name="user_name">your userId</string>
     <string name="token">your token</string>
 </resources>
@@ -390,7 +390,6 @@ class MainActivity : AppCompatActivity() {
         // 初始化即时通讯 IM  SDK
         val options = ChatOptions().apply {
             this.appId = appId
-            autoLogin = false
         }
         ChatClient.getInstance().init(this, options)
         ChatClient.getInstance().setDebugMode(true)

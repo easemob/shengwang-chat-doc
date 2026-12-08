@@ -58,7 +58,8 @@ public struct CallRTCTokenInfo: Sendable {
 **不要将 RTC App ID 填入 IM Options，它将在后续由 `CallTokenProvider.getAppId()` 单独提供。** 
 
 ```Swift
-let option = ChatSDKOptions(appID: appID)
+let imAppId = "YOUR_IM_APP_ID"
+let option = ChatSDKOptions(appId: imAppId)
 option.enableConsoleLog = true
 option.isAutoLogin = false
 ChatClient.shared().initializeSDK(with: option)
@@ -152,6 +153,7 @@ import EaseCallUIKit
 import AgoraRtcKit
 
 // MARK: - 配置常量
+let imAppId = "YOUR_IM_APP_ID"
 let userId = "YOUR_USER_ID"
 let token = "YOUR_IM_TOKEN"
 let agoraAppId = "YOUR_AGORA_APP_ID"
@@ -171,7 +173,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
         // 1. 初始化 IM SDK
-        let option = ChatSDKOptions(appId: app id)
+        let option = ChatSDKOptions(appId: imAppId)
         option.enableConsoleLog = true
         option.isAutoLogin = false
         ChatClient.shared().initializeSDK(with: option)

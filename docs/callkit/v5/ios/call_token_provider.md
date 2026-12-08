@@ -14,7 +14,7 @@ CallKit 支持以下两种 RTC 凭证提供方式。请在应用启动时选择�
 
 | 对比项 | 默认方式 | CallTokenProvider 方式 |
 | --- | --- | --- |
-| IM SDK 初始化 | 使用 IM AppKey 初始化 | 使用 IM AppKey 初始化 |
+| IM SDK 初始化 | 使用 IM App ID 初始化 | 使用 IM App ID 初始化 |
 | CallKit 初始化 | `setup(config)` | `setup(config, tokenProvider:)` |
 | RTC App ID | 登录 IM 后从 IM SDK 的 `options.appId` 读取 | 通过 `getAppId()` 提供 |
 | RTC Token 和 uid | 由 IM SDK 提供 | 通过 `getRTCToken(withChannel:)` 提供 |
@@ -44,7 +44,7 @@ public protocol CallTokenProvider: AnyObject {
 
 | 方法 | 调用时机 | 返回值与要求 |
 | --- | --- | --- |
-| `getAppId()` | 初始化 CallKit、创建 RTC 引擎时 | 返回声网 RTC App ID。同一 RTC 引擎生命周期内必须保持不变，不能使用 IM AppKey 代替。 |
+| `getAppId()` | 初始化 CallKit、创建 RTC 引擎时 | 返回声网 RTC App ID。同一 RTC 引擎生命周期内必须保持不变，需与签发 RTC Token 所用项目的 App ID 一致。 |
 | `getRTCToken(withChannel:)` | 加入 RTC 频道前、Token 即将过期或应用回到前台需要更新凭证时 | 返回当前用户的 RTC uid、Token 和过期时间。当前 `channelName` 固定为 `nil`，服务端需签发对所有频道有效的应用级 Token。 |
 | `getRelations(rtc:)` | 远端用户加入 RTC 频道后 | 返回 RTC uid 到 IM userId 的映射，供 CallKit 获取用户头像和昵称。uid 为 `0` 或 `userId` 为空的映射会被丢弃。 |
 
@@ -62,12 +62,12 @@ public protocol CallTokenProvider: AnyObject {
 
 ### 1. 初始化 IM SDK
 
-使用 IM AppKey 初始化 IM SDK。RTC App ID 由后续的 `getAppId()` 提供，不要将其填入 IM `Options`。
+使用声网控制台获取的 IM App ID 初始化 IM SDK。自有 RTC 项目的 App ID 由后续的 `getAppId()` 提供，不要将其填入 IM `Options`。
 
 ```swift
-let option = ChatSDKOptions(appkey: AppKey)
+let imAppId = "YOUR_IM_APP_ID"
+let option = ChatSDKOptions(appId: imAppId)
 option.enableConsoleLog = true
-option.isAutoLogin = false
 ChatClient.shared().initializeSDK(with: option)
 ```
 
@@ -223,7 +223,7 @@ CallKitManager.shared.cleanUserDefaults()
 
 ### 初始化时提示 RTC App ID 为空，如何处理？
 
-使用 `CallTokenProvider` 时，请检查 `getAppId()` 是否返回非空、有效的声网 RTC App ID，不能使用 IM AppKey 代替。CallKit 会在调用 `setup(config, tokenProvider:)` 时读取该值并创建 RTC 引擎，不会回退到 IM SDK 获取 App ID。
+使用 `CallTokenProvider` 时，请检查 `getAppId()` 是否返回非空、有效的声网 RTC App ID，并确认它与签发 RTC Token 所用项目的 App ID 一致。CallKit 会在调用 `setup(config, tokenProvider:)` 时读取该值并创建 RTC 引擎，不会回退到 IM SDK 获取 App ID。
 
 如果提示 `App ID is not set`，请检查是否先通过默认方式 `setup(config)` 初始化了 CallKit。如需使用 Provider，请按本文的初始化顺序接入。同一 RTC 引擎生命周期内，`getAppId()` 的返回值必须保持不变。
 

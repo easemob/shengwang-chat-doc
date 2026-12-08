@@ -2,7 +2,7 @@
 
 ## 功能概述
 
-CallKit 是一套基于即时通讯 IM（基于 IM 4.16.0 及以上）和声网 RTC 结合开发的音视频 UI 库。使用CallKit 之前，你需要将其集成到你的应用中。
+CallKit 是一套基于即时通讯 IM 和声网 RTC 结合开发的音视频 UI 库。使用CallKit 之前，你需要将其集成到你的应用中。
 
 <ImageGallery>
   <ImageItem src="/images/callkit/android/1v1_video_caller_invitation.png" title="一对一通话邀请" />
@@ -61,7 +61,7 @@ dependencyResolutionManagement {
 ```kotlin
 dependencies {
     ...
-    implementation("io.hyphenate:chat-call-kit:4.16.0")
+    implementation("io.hyphenate:chat-call-kit:5.0.0")
 }
 ```
 
@@ -93,7 +93,6 @@ dependencies {
 
 1. 初始化 IM SDK。CallKit 基于即时通讯 IM 作为信令通道，因此需先初始化 IM SDK。
    - 填入你的项目的 App ID。
-   - 设置即时通讯 IM SDK 中的一些选项（`EMOptions` 类），例如，是否自动登录。
 2. 初始化 CallKit。你可以自定义铃声和通话超时时间。
 
 在整个应用生命周期中，初始化一次即可。
@@ -111,7 +110,6 @@ class MainActivity : AppCompatActivity() {
         // 1. 初始化即时通讯 IM SDK
         val options = ChatOptions().apply {
             appId = "your_app_Id"  // 替换为你的 App ID
-            autoLogin = false
         }
         ChatClient.getInstance().init(this, options)
         ChatClient.getInstance().setDebugMode(true)

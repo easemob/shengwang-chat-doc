@@ -78,7 +78,7 @@ interface ConnectionStatus {
   isConnected: boolean;
   status: string;
 }
-const appId = "appId"; // 修改成你自己的 app ID
+const appId = "YOUR_IM_APP_ID"; // 替换为你在声网控制台获取的 IM App ID。
 const App: React.FC = () => {
   // 登录相关状态
   const [userId, setUserId] = useState("");
@@ -576,7 +576,7 @@ h3 {
 
 ### 步骤 4 配置 App ID
 
-将 `App.tsx` 代码中的 `org#app` 替换成你自己的 App ID。
+将 `App.tsx` 中 `appId` 的占位值 `YOUR_IM_APP_ID` 替换为你在声网控制台获取的 IM App ID。
 
 ### 步骤 5 发起首次通话
 
