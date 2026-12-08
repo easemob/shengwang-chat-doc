@@ -1,5 +1,21 @@
 # iOS CallKit 更新日志
 
+## v5.1.0
+
+- 新增 Swift Package Manager（SPM）集成支持。
+- 新增 `CallTokenProvider`，支持由应用提供声网 RTC App ID、Token，以及 RTC uid 与 IM `userId` 的映射。
+- 新增初始化方法 `CallKitManager.shared.setup(config, tokenProvider:)`。该方法与原有的 `setup(config)` **需二选一**；原有方式在登录后由 IM SDK 下发 RTC 凭证。RTC 引擎创建后，不支持切换凭证提供方式。
+- 呼叫、接听、挂断等 API 保持不变。自行提供 RTC 凭证的能力仅支持 Swift，详见 [使用 CallTokenProvider 自行提供 RTC 凭证](call_token_provider.md)。
+- 修复 iOS 27 下的导航界面适配问题。
+
+## v5.0.0
+
+该版本在 2026 年 8 月 12 日发布。
+
+该版本移除了自动登录。
+
+关于 SDK 5.0.0 的功能和 API 变化，详见 [SDK 5.0.0 更新日志](/document/ios/releasenote.md) 和 [IM iOS SDK 4.x 到 5.x 迁移指南](/document/ios/migration_guide.md)。
+
 ## v4.26.0
 
 该版本在 2026 年 10 月 29 日发布。
