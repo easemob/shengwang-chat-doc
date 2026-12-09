@@ -1,9 +1,11 @@
 import { navbar } from 'vuepress-theme-hope'
 
 export const zhNavbar = navbar([
-  { text: '产品介绍', link: '/docs/product/introduction.html' },
+  { text: '即时通讯概览', icon: '/nav/home.svg', link: '/' },
+  { text: '产品简介', icon: '/nav/book-open.svg', link: '/docs/product/introduction.html' },
   {
     text: 'UIKit',
+    icon: '/nav/layers.svg',
     children: [
       {
         text: '平台',
@@ -29,6 +31,7 @@ export const zhNavbar = navbar([
   },
   {
     text: 'CallKit',
+    icon: '/nav/phone.svg',
     children: [
       {
         text: '平台',
@@ -54,6 +57,7 @@ export const zhNavbar = navbar([
   },
   {
     text: 'SDK',
+    icon: '/nav/cpu.svg',
     children: [
       {
         text: '平台',
@@ -117,7 +121,7 @@ export const zhNavbar = navbar([
       },
     ]
   },
-  { text: '服务端', link: '/docs/document/server-side/overview.html'},
+  { text: '服务端', icon: '/nav/server.svg', link: '/docs/document/server-side/overview.html'},
 
  /* {
     text: 'API 参考',
@@ -207,9 +211,10 @@ export const zhNavbar = navbar([
   */
   {
     text: '增值服务',
+    icon: '/nav/sparkles.svg',
       children: [
     
-        { text: '消息翻译', link: '/docs/value-added/translation/message_translation_overview.html'}
+        { text: '消息翻译', icon: '/nav/translate.svg', link: '/docs/value-added/translation/message_translation_overview.html'}
         // { text: '即时推送', link: '/docs/value-added/push/push_overview.html'},
       ]
   },
