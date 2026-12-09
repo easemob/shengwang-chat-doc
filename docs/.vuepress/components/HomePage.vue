@@ -159,6 +159,21 @@
               </RouterLink>
             </div>
           </section>
+          <section aria-labelledby="legacy-docs" class="overview-section">
+            <h2 id="legacy-docs">历史文档</h2>
+            <div class="entry-grid">
+              <RouterLink class="entry-card" to="/sdk/android/document_index.html">
+                <span class="entry-title">SDK v1.x</span>
+                <span class="entry-description">查看 SDK v1.x 版本文档。</span>
+                <svg class="entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+              </RouterLink>
+              <RouterLink class="entry-card" to="/docs/uikit/chatuikit/v2/android/chatuikit_overview.html">
+                <span class="entry-title">UIKit v2.x</span>
+                <span class="entry-description">查看 UIKit v2.x 版本文档。</span>
+                <svg class="entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+              </RouterLink>
+            </div>
+          </section>
         </main>
 
         <aside class="overview-toc" aria-label="本页目录">
