@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Content } from '@vuepress/client'
 import { usePageData } from '@vuepress/client'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import pages from '@temp/pages'
 
@@ -11,7 +11,6 @@ const dialogVisible = ref(false)
 const pageData = usePageData()
 const redirectPageKey = ref(pageData.value.key)
 const router = useRouter()
-const frontmatter = pageData.value.frontmatter
 
 const nameMap = {
   android: 'Android 集成文档',
@@ -43,12 +42,12 @@ const getCategoryFromPath = () => {
   }
 
   let result = nameMap[secondLastSegment] || secondLastSegment
-  if (segmentLength >= 3 && pathSegments[1] == 'uikit') {
+  if (segmentLength >= 3 && pathSegments.includes('uikit')) {
     result = 'UIKit-' + result
   }
   return result
 }
-const metaCategory = frontmatter.category || getCategoryFromPath()
+const metaCategory = computed(() => pageData.value.frontmatter.category || getCategoryFromPath())
 const docsPathPrefixes = ['document', 'callkit', 'product', 'sdk', 'uikit', 'v4']
 
 const getRedirectCandidates = (uri: string): string[] => {
@@ -84,8 +83,11 @@ watch(
 </script>
 
 <template>
-  <div id="meta-category" class="hidden">{{ metaCategory }}</div>
-  <Content class="theme-hope-content" :page-key="redirectPageKey" />
+  <!-- The theme animates this component; Transition requires one element root. -->
+  <div class="theme-hope-content">
+    <div id="meta-category" class="hidden">{{ metaCategory }}</div>
+    <Content :page-key="redirectPageKey" />
+  </div>
   <!-- <ClientOnly>
     <div
       id="wjxFloatInsertBtn"
