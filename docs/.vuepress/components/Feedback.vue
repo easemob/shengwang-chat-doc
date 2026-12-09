@@ -7,6 +7,8 @@
     </button>
  
     <!-- 反馈表单 -->
+    <!-- Dialog teleports to body; mount after SSR hydration. -->
+    <ClientOnly>
     <ElDialog
       title="意见反馈"
       v-model="isFormVisible"
@@ -78,6 +80,7 @@
         </div>
       </template>
     </ElDialog>
+    </ClientOnly>
 
     <!-- 图片标记编辑器 -->
     <ImageMarker 

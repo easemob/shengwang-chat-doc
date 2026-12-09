@@ -158,6 +158,14 @@ export default defineUserConfig({
   },
   extendsMarkdown: (md) => {
     containerPlugin(md)
+    // VuePress resolves relative Markdown links in link_open, after core rules.
+    // Normalize the rendered URL too, so relative links use the deployed /docs path.
+    const renderLinkOpen = md.renderer.rules.link_open!
+    md.renderer.rules.link_open = (...args) =>
+      renderLinkOpen(...args).replace(
+        /\b(to|href)="([^"<>]*)"/gu,
+        (_, attribute, url) => `${attribute}="${withDocsPrefix(url)}"`
+      )
     md.core.ruler.after('inline', 'docs_path_prefix', (state) => {
       state.tokens.forEach((blockToken) => {
         if (!blockToken.children) return

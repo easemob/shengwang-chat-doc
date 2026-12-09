@@ -168,9 +168,12 @@
           </nav>
         </aside>
 
-        <el-dialog v-model="downloadDialogVisible" title="下载 SDK" class="sdk-download-dialog" width="94%" append-to-body destroy-on-close>
-          <DownloadSection />
-        </el-dialog>
+        <!-- Dialog teleports to body; mount after SSR hydration. -->
+        <ClientOnly>
+          <el-dialog v-model="downloadDialogVisible" title="下载 SDK" class="sdk-download-dialog" width="94%" append-to-body destroy-on-close>
+            <DownloadSection />
+          </el-dialog>
+        </ClientOnly>
       </div>
     </template>
   </HopeHomePage>
@@ -234,7 +237,7 @@ const navigationGroups: { title: string; items: { text: string; href?: string; d
   ] },
   { title: "开发与集成", items: [
     { text: "接入准备", href: "/docs/product/enable_im.html" },
-    { text: "登陆与鉴权", href: "/docs/document/android/login.html" },
+    { text: "登录与鉴权", href: "/docs/document/android/login.html" },
     { text: "用户管理", href: "/docs/document/android/user_relationship.html" },
     { text: "消息管理", href: "/docs/document/android/message_overview.html" },
     { text: "会话管理", href: "/docs/document/android/conversation_overview.html" },
