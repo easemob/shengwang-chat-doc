@@ -1,6 +1,6 @@
 ---
 home: true
-title: 首页
+title: 即时通讯IM 概览
 heroText: false
 tagline: false
 products:
