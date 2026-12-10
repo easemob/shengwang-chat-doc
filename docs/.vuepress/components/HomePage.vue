@@ -40,29 +40,33 @@
               <div class="scene-table-wrap product-table-wrap" role="region" aria-labelledby="related-products" tabindex="0">
                 <table>
                   <thead>
-                    <tr><th scope="col">产品</th><th scope="col">核心定位</th><th scope="col">典型承载内容</th><th scope="col">组合关系</th></tr>
+                    <tr><th scope="col">产品</th><th scope="col">核心定位</th><th scope="col">典型承载内容</th></tr>
                   </thead>
                   <tbody>
                     <tr>
                       <th scope="row">即时通讯 IM</th>
                       <td>面向社交关系链的全功能消息产品，覆盖社交、客服、社群与 AI 对话场景</td>
                       <td>多类型聊天消息（文字/图片/语音/视频等）、AI 流式回复、会话记录、好友与群组管理和离线推送</td>
-                      <td>常与 RTC 配合，由 RTC 负责传输音视频流，IM 提供消息聊天、好友关系、会话与群组管理</td>
                     </tr>
                     <tr>
                       <th scope="row">实时互动 RTC</th>
                       <td>超低延迟实时音频与视频媒体流传输</td>
                       <td>语音通话、视频连麦、屏幕共享、互动直播及远程监控音视频流</td>
-                      <td><a href="https://docs.shengwang.cn/solutions/one-to-one-live" target="_blank" rel="noopener noreferrer">1v1 私密房解决方案</a></td>
                     </tr>
                     <tr>
                       <th scope="row">实时消息 RTM</th>
                       <td>低延迟实时信令、消息数据通道与多端状态协同基础设施</td>
                       <td>直播弹幕与礼物、语聊房麦位与连麦控制、远程驾驶/机器人操控指令与 IoT 设备状态、多人游戏坐标与白板笔迹同步</td>
-                      <td>若业务聚焦低延迟实时信令、设备操控或高频状态同步，选择 RTM；若依赖社交会话列表与富媒体 IM 生态，选择 IM；</td>
                     </tr>
                   </tbody>
                 </table>
+              </div>
+              <div class="product-guidance">
+                <p>常见搭配与选型方式：</p>
+                <ul>
+                  <li><strong>IM + RTC（互补搭配）</strong>：RTC 负责传输音视频流，IM 提供消息聊天、好友关系、会话与群组管理，适用于 1v1 社交、社群互动等需要同时提供聊天与音视频通话的场景。可参考 <a href="https://docs.shengwang.cn/solutions/one-to-one-live" target="_blank" rel="noopener noreferrer">1v1 私密房解决方案</a>。</li>
+                  <li><strong>IM 与 RTM（按需选型或并存）</strong>：若业务聚焦低延迟实时信令、设备操控或高频状态同步，选择 RTM。在大型互动应用中二者也可并存，由 IM 承接房外私聊与社交关系，RTM 承接房内低延迟控制信令与高频状态同步。</li>
+                </ul>
               </div>
             </section>
           </section>
@@ -589,12 +593,15 @@ const platforms = [
 .scene-table-wrap ul { margin: 0; padding-left: 1.4rem; list-style: outside disc; }
 .scene-table-wrap li { margin: 0; }
 .product-boundaries { margin-top: 24px; }
-.product-table-wrap table { min-width: 720px; table-layout: fixed; }
-.product-table-wrap th:first-child, .product-table-wrap td:first-child { width: 16%; }
-.product-table-wrap th:nth-child(2), .product-table-wrap td:nth-child(2) { width: 22%; }
-.product-table-wrap th:nth-child(3), .product-table-wrap td:nth-child(3) { width: 27%; }
-.product-table-wrap th:nth-child(4), .product-table-wrap td:nth-child(4) { width: 35%; }
+.product-table-wrap table { min-width: 620px; table-layout: fixed; }
+.product-table-wrap th:first-child, .product-table-wrap td:first-child { width: 15%; }
+.product-table-wrap th:nth-child(2), .product-table-wrap td:nth-child(2) { width: 35%; }
+.product-table-wrap th:nth-child(3), .product-table-wrap td:nth-child(3) { width: 50%; }
 .product-table-wrap tbody th { border-top: 1px solid #0e0f1213; background: transparent; font-size: 15.2px; line-height: 1.7; white-space: normal; }
+.product-guidance { color: #2a2c33; font-size: 16px; line-height: 1.75; }
+.product-guidance p { margin: 24px 0 16px; }
+.product-guidance ul { margin: 0; padding-left: 1.4rem; list-style: outside disc; }
+.product-guidance li + li { margin-top: 12px; }
 @media (max-width: 740px) {
   .overview-content { padding-top: 32px; padding-bottom: 72px; }
   .entry-grid, .demo-grid { grid-template-columns: 1fr; }
