@@ -10,6 +10,18 @@ show_server_callback_route: false
 
 ## 2026-11
 
+### 推送角标设置
+
+| 动态名称 | 动态描述 | 发布时间 | 相关文档 |
+| :----- | :------- | :------- | :------- |
+| FCM 和 vivo 支持推送角标设置 | 离线推送支持设置 FCM、vivo 角标：FCM 可指定角标数量，vivo 可配置每次收到通知时角标加 1。角标显示效果取决于设备系统和桌面支持情况。 | 2026-11 | - 离线推送：[FCM](/docs/document/android/push/push_fcm.html#设置角标)、[vivo](/docs/document/android/push/push_vivo.html#设置角标) |
+
+### uni-app 推送支持 HarmonyOS 推送
+
+| 动态名称 | 动态描述 | 发布时间 | 相关文档 |
+| :----- | :------- | :------- | :------- |
+| uni-app 支持 HarmonyOS 离线推送 | `easemob-push` 0.2.0 及以上版本新增 HarmonyOS NEXT 的 Push Kit 支持。鸿蒙平台采用与 Android、iOS 平台一致的推送机制：由插件自动获取推送 Token，再通过 IM SDK 上传并绑定至 IM 账号。完成鸿蒙推送证书配置后，即可接收 IM 离线通知；同时支持通知授权和通知点击处理。 | 2026-11 | - [V5 uni-app 鸿蒙推送](/docs/document/web/push/uniapp_push_harmony.html)<br/> - [V4 uni-app 鸿蒙推送](/docs/v4/applet/push/uniapp_push_harmony.html) |
+
 ### 服务端 API
 
 | 动态名称 | 动态描述 | 发布时间 | 相关文档 |

@@ -14,7 +14,7 @@
 | -------------- | ---------------- | ------ |
 |  Android            | - Google FCM <br/> - 华为  <br/> - 荣耀 <br/> - OPPO  <br/> - VIVO  <br/> - 小米  <br/> - 魅族  | 各推送服务的集成以及推送设置，详见 [Android 推送文档](/document/android/push/push_overview.html)。                                    |
 |  iOS            | APNs         | APNs 推送服务的集成以及推送设置，详见 [APNs 推送文档](/document/ios/push/push_overview.html)。                                  |
-|  uni-app            | uni-app SDK 支持推送插件 `EMPushUniPlugin`。         | 推送插件相关描述，详见 [uni-app 推送插件](/document/applet/push/uniapp_push.html)                               |
+| uni-app | 支持 APNs、FCM、Android 厂商推送和 HarmonyOS Push Kit。HarmonyOS NEXT 使用 `easemob-push` 0.2.0 及以上版本的 UTS 插件。 | 详见 [V5 uni-app 推送插件](/docs/document/web/push/uniapp_push.html)和 [V4 uni-app 推送插件](/docs/v4/applet/push/uniapp_push.html)。 |
 |  React Native            | React Native SDK 支持离线推送配置。| 详见 [React Native 离线推送文档](/document/react-native/push/push_overview.html)。  |
 
 :::tip
@@ -25,7 +25,7 @@
 
 推送 token（device token） 是第三方推送厂商提供的推送 token。例如，对于 FCM 推送，初次启动你的应用时，FCM SDK 为客户端应用实例生成的注册令牌 (registration token)。该 token 用于标识每台设备上的每个应用，FCM 通过该 token 明确消息是发送给哪个设备的，然后将消息转发给设备，设备再通知应用程序。你可以调用 `FirebaseMessaging.getInstance().getToken()` 方法获得 token。
 
-打开应用，初始化即时通讯 IM SDK 成功且成功登录后，获取推送 token，将 token 上传至IM 服务器，与 IM 的登录账号绑定。
+打开应用，初始化即时通讯 IM SDK 成功且成功登录后，获取推送 token，将 token 上传至 IM 服务器，与 IM 的登录账号绑定。
 
 如果退出即时通讯 IM 登录时不解绑 device token。例如，对于 Android 平台，调用 `logout` 方法时对 `unbindToken` 参数传 `false` 时不解绑 `device token`，传 `true` 表示解绑 token），用户在推送证书有效期和 token 有效期内仍会接收到离线推送通知。
 
