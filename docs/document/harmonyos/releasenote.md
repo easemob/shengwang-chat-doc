@@ -1,6 +1,6 @@
 # HarmonyOS IM SDK 更新日志
 
-### 重大变更
+#### 重大变更
 
 **本地会话列表默认不包含聊天室会话**
 
@@ -8,13 +8,13 @@
 
 详见 [会话相关选项](conversation_list.html#会话相关选项)。
 
-### 新增特性
+#### 新增特性
 
 - **[支持分页获取本地会话列表](conversation_list.html#分页获取本地会话)**：可按页读取本地数据库中的会话，减少会话较多时的单次加载量。新增 `ChatManager#getConversationsFromDB`，返回本页会话及下一页游标；游标为空字符串时，表示已到最后一页。
 - **[支持配置本地会话加载方式](conversation_list.html#会话相关选项)**：可控制登录成功后是否自动将全部本地会话加载到内存。新增 `ChatOptions#setAutoLoadAllConversations` 和 `isAutoLoadAllConversations`，用于设置或查询该配置，默认为 `true`；使用分页加载时建议设为 `false`。`ChatOptionsParam` 同时新增 `enableChatroomConversation` 和 `autoLoadAllConversations` 字段，支持通过初始化配置字面量设置聊天室会话展示和自动全量加载，默认值分别为 `false` 和 `true`。
 - **[新增多设备群组信息更新通知](multi_device.html#监听多设备事件)**：当前用户在其他设备上更新群组信息时，本端可收到通知，便于应用刷新群组展示。新增 `MultiDevicesEvent.GROUP_UPDATE`（事件码 `34`），通过 `MultiDevicesListener#onGroupEvent` 接收。
 
-### 优化
+#### 优化
 
 - **[统一本地会话列表排序](conversation_list.html#一次性获取本地所有会话)**：依次按照置顶状态倒序、最新一条消息的服务器时间倒序、会话 ID 倒序排列，比较会话 ID 时不区分大小写。`ChatOptions#setSortMessageByServerTime(false)` 不再改变本地会话列表排序。
 - **[优化 Token 过期判断](login.html#token-续期)**：使用 NTP 校准后的时间判断登录 Token 是否过期或即将过期，降低设备时钟偏差导致的误判；Token 临近过期时，等待 NTP 对时完成后再通知应用。
@@ -23,7 +23,7 @@
 - **[简化数据同步地址配置](private_ip_domain.html#静态配置-ip-地址-域名)**：数据同步 WebSocket 地址根据当前 REST 地址派生，不再单独轮转数据同步 WebSocket 地址。
 - **加强附件上传安全校验**：通过 DoH 进行分片上传时启用证书校验。
 
-### 修复
+#### 修复
 
 - 修复空消息体的消息写入本地数据库的问题，读取时丢弃消息体为空的历史记录。
 - 修复连接等待、信号量和定时器在取消或被新的连接尝试替换后复用，可能导致连接卡死的问题。

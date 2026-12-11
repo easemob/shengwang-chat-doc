@@ -4,7 +4,7 @@
 
 React Native IM SDK 5.1.0 将 iOS 和 Android 原生 SDK 升级至 5.1.0，新增本地会话分页和排序控制，并统一两端的部分默认行为。
 
-### 重要变更
+#### 重要变更
 
 **本地会话列表默认不包含聊天室会话**
 
@@ -18,21 +18,21 @@ Android 登录后的默认数据同步范围由不同步改为同步会话列表
 
 详见 [设置登录后自动同步数据](/docs/document/react-native/initialization.html#设置登录后自动同步数据)。
 
-### 新增功能
+#### 新增功能
 
 - **[支持分页获取本地会话](/docs/document/react-native/conversation_list.html#分页获取本地会话)**：可按需加载数据库中的会话，减少首次加载的数据量。新增 `ChatManager.getConversationsFromDB`，返回会话列表及下一页游标；调用前必须在 SDK 初始化时设置 `ChatOptions.autoLoadConversations: false`。该选项默认为 `true`，仅在初始化时生效。
 - **[支持控制本地会话列表排序](/docs/document/react-native/conversation_list.html#一次性获取本地所有会话)**：可直接获取置顶优先、按最近一条消息时间倒序排列的列表，也可获取不保证顺序的列表。`ChatManager.getAllConversations` 新增 `isSort` 参数，默认为 `true`；传入 `false` 时不排序。
 - **[支持查询群组邀请确认配置](/docs/document/react-native/group_manage.html#邀请用户入群)**：Android 现在返回群组实际的邀请确认配置，与 iOS 一致。获取最新群组详情后，可通过 `ChatGroup.configs?.inviteNeedConfirm` 判断邀请用户入群是否需要对方确认，不再固定返回 `false`。
 - **[两端均支持群组信息更新的多设备事件](/docs/document/react-native/multi_device.html#监听多设备事件)**：同一账号在其他设备更新群组信息时，Android 和 iOS 均可通过 `ChatMultiDeviceEventListener.onGroupEvent` 接收 `ChatMultiDeviceEvent.GROUP_UPDATE`（事件码 `34`），便于刷新群组信息。
 
-### 优化
+#### 优化
 
 - **Token 过期判断更准确**：使用 NTP 校准后的时间判断用户 Token 是否过期，减少设备本地时间偏差造成的误判。详见 [Token 续期](/docs/document/react-native/login.html#token-续期)。
 - **提升本地数据库并发性能**：两端通过 WAL 模式改善数据库并发读写性能；Android 同时优化读连接池、好友备注按需加载及数据库迁移流程。
 - **优化 Android 网络超时设置**：整体登录超时从 30 秒延长至 70 秒，TCP/WebSocket 单次连接超时从 5 秒延长至 20 秒，非附件类 HTTP 请求超时从 10 秒延长至 20 秒；发送消息时的重连等待和 DNS 列表获取超时均为 20 秒。
 - **更新 Android 底层依赖和传输安全处理**：`libcipherdb.so` 使用 NDK 29 重新编译，DoH 分片上传启用证书校验。
 
-### 修复
+#### 修复
 
 - iOS：修复删除好友时保留会话选项的行为相反的问题。`ChatContactManager.deleteContact` 的 `keepConversation` 为 `true` 时保留会话，为 `false` 时删除会话。Android 端仍不使用该参数，详见 [删除好友](/docs/document/react-native/user_relationship.html#删除好友)。
 - 修复群组消息与群组事件回调顺序异常，以及私有化部署场景下重复配置服务器地址不生效的问题。
