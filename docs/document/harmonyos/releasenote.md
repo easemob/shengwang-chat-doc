@@ -1,5 +1,7 @@
 # HarmonyOS IM SDK 更新日志
 
+## v5.1.0 Dev 2026-11-25（开发版）
+
 #### 重大变更
 
 **本地会话列表默认不包含聊天室会话**
@@ -12,7 +14,7 @@
 
 - **[支持分页获取本地会话列表](conversation_list.html#分页获取本地会话)**：可按页读取本地数据库中的会话，减少会话较多时的单次加载量。新增 `ChatManager#getConversationsFromDB`，返回本页会话及下一页游标；游标为空字符串时，表示已到最后一页。
 - **[支持配置本地会话加载方式](conversation_list.html#会话相关选项)**：可控制登录成功后是否自动将全部本地会话加载到内存。新增 `ChatOptions#setAutoLoadAllConversations` 和 `isAutoLoadAllConversations`，用于设置或查询该配置，默认为 `true`；使用分页加载时建议设为 `false`。`ChatOptionsParam` 同时新增 `enableChatroomConversation` 和 `autoLoadAllConversations` 字段，支持通过初始化配置字面量设置聊天室会话展示和自动全量加载，默认值分别为 `false` 和 `true`。
-- **[新增多设备群组信息更新通知](multi_device.html#监听多设备事件)**：当前用户在其他设备上更新群组信息时，本端可收到通知，便于应用刷新群组展示。新增 `MultiDevicesEvent.GROUP_UPDATE`（事件码 `34`），通过 `MultiDevicesListener#onGroupEvent` 接收。
+- **[支持多设备群组信息更新通知](multi_device.html#监听多设备事件)**：当前用户在其他设备上更新群组信息时，本端可收到通知，便于应用刷新群组展示。新增 `MultiDevicesEvent.GROUP_UPDATE`（事件码 `34`），通过 `MultiDevicesListener#onGroupEvent` 接收。
 
 #### 优化
 

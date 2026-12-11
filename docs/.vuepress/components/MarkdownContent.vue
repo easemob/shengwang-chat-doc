@@ -5,6 +5,8 @@ import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import pages from '@temp/pages'
 
+defineProps<{ custom?: boolean }>()
+
 // If pageUri points to another generated page, render that page's content
 // instead of passing an empty key to <Content>, which produces a blank body.
 const dialogVisible = ref(false)
@@ -84,9 +86,9 @@ watch(
 
 <template>
   <!-- The theme animates this component; Transition requires one element root. -->
-  <div class="theme-hope-content">
+  <div class="markdown-content-wrapper">
     <div id="meta-category" class="hidden">{{ metaCategory }}</div>
-    <Content :page-key="redirectPageKey" />
+    <Content :page-key="redirectPageKey" class="theme-hope-content" :class="{ custom }" />
   </div>
   <!-- <ClientOnly>
     <div
