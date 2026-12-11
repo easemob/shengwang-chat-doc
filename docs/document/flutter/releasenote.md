@@ -18,7 +18,7 @@ Android 登录后的默认数据同步范围由不同步改为同步会话列表
 
 详见 [设置登录后自动同步数据](/docs/document/flutter/initialization.html#设置登录后自动同步数据)。
 
-#### 新增功能
+#### 新增特性
 
 - **[支持分页获取本地会话](/docs/document/flutter/conversation_list.html#分页获取本地会话)**：可按需加载数据库中的会话，减少首次加载的数据量。新增 `ChatManager.getConversationsFromDB`，返回会话列表及下一页游标；调用前必须在 SDK 初始化时设置 `ChatOptions.autoLoadConversations: false`。该选项默认为 `true`，仅在初始化时生效。
 - **[支持控制本地会话列表排序](/docs/document/flutter/conversation_list.html#一次性获取本地所有会话)**：可直接获取置顶优先、按最近一条消息时间倒序排列的列表，也可获取不保证顺序的列表。`ChatManager.loadAllConversations` 新增 `isSort` 参数，默认为 `true`；传入 `false` 时不排序。

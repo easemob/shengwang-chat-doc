@@ -10,19 +10,21 @@ show_server_callback_route: false
 
 ## 2026-11
 
-### 推送角标设置
+#### 推送
+
+1. 推送角标设置
 
 | 动态名称 | 动态描述 | 发布时间 | 相关文档 |
 | :----- | :------- | :------- | :------- |
 | FCM 和 vivo 支持推送角标设置 | 离线推送支持设置 FCM、vivo 角标：FCM 可指定角标数量，vivo 可配置每次收到通知时角标加 1。角标显示效果取决于设备系统和桌面支持情况。 | 2026-11 | - 离线推送：[FCM](/docs/document/android/push/push_fcm.html#设置角标)、[vivo](/docs/document/android/push/push_vivo.html#设置角标) |
 
-### uni-app 推送支持 HarmonyOS 推送
+2. uni-app 推送支持 HarmonyOS 推送
 
 | 动态名称 | 动态描述 | 发布时间 | 相关文档 |
 | :----- | :------- | :------- | :------- |
 | uni-app 支持 HarmonyOS 离线推送 | `easemob-push` 0.2.0 及以上版本新增 HarmonyOS NEXT 的 Push Kit 支持。鸿蒙平台采用与 Android、iOS 平台一致的推送机制：由插件自动获取推送 Token，再通过 IM SDK 上传并绑定至 IM 账号。完成鸿蒙推送证书配置后，即可接收 IM 离线通知；同时支持通知授权和通知点击处理。 | 2026-11 | - [V5 uni-app 鸿蒙推送](/docs/document/web/push/uniapp_push_harmony.html)<br/> - [V4 uni-app 鸿蒙推送](/docs/v4/applet/push/uniapp_push_harmony.html) |
 
-### 服务端 API
+#### 服务端 API
 
 | 动态名称 | 动态描述 | 发布时间 | 相关文档 |
 | :----- | :------- | :------- | :------- |
@@ -32,17 +34,37 @@ show_server_callback_route: false
 目前，获取单聊和群聊历史消息 REST API 仅面向 [中国数据中心](/docs/product/data_center.html#国内数据中心) 的项目开放。
 :::
 
-### Android SDK v5.2.1 / iOS SDK v5.2.0 发版
+#### 客户端 SDK 发版
+
+1. Android SDK v5.2.1 / iOS SDK v5.2.0 发版
 
 | 动态名称 | 动态描述 | 发布时间 | 相关文档 |
 | :----- | :------- | :------- | :------- |
 | Android SDK 5.2.1 / iOS SDK 5.2.0 开发版发布 | - 支持复合消息，可组合多种消息内容，满足图文混排、多图等展示需求。<br/> - 支持查询已断开、连接中和已连接三种连接状态。<br/> - Android 支持配置断线通知宽限期；iOS 新增断线通知时间阈值属性，但普通断线回调不会因此延迟。<br/> - Android 支持 [配置后台消息接收策略](/docs/document/android/push/push_overview.html#配置后台消息接收策略) 和 [查询推送通道有效性](/docs/document/android/push/push_overview.html#确认推送通道有效)。<br/> - 优化流式消息扩展字段更新，随最新分片或完整消息覆盖本地旧值。 | 2026-11-5 | - [Android SDK 5.2.1 更新日志](/docs/document/android/releasenote.html#v5-2-1-dev-2026-11-5)<br/> - [iOS SDK 5.2.0 更新日志](/docs/document/ios/releasenote.html#v5-2-0-dev-2026-11-5) |
 
-### Web SDK v5.2.0 发版
+2. Web SDK v5.2.0 发版
 
 | 动态名称 | 动态描述 | 发布时间 | 相关文档 |
 | :----- | :------- | :------- | :------- |
 | Web SDK 5.2.0 开发版发布 | - **[支持复合消息](/docs/document/web/message_send.html#发送复合消息)**：单条消息可按顺序组合文本、图片、文件、语音、视频、位置和自定义内容，可用于构建图文混排、多图等消息展示。<br/> - **[支持查询 SDK 版本号](/docs/document/web/initialization.html#获取-sdk-版本号)**：应用可获取当前集成的 SDK 版本号，便于确认集成版本和排查版本相关问题。 | 2026-11-5 | [Web SDK 5.2.0 更新日志](/docs/document/web/releasenote.html#v5-2-0-dev-2026-11-5) |
+
+3. HarmonyOS SDK v5.1.0 发版
+
+| 动态名称 | 动态描述 | 发布时间 | 相关文档 |
+| :----- | :------- | :------- | :------- |
+| HarmonyOS SDK 5.1.0 开发版发布 | **重要变更**：<br/> - [本地会话列表默认不包含聊天室会话](/docs/document/harmonyos/conversation_list.html#会话相关选项)，可在初始化前设置 `setEnableChatroomConversation(true)` 开启展示，不影响聊天室消息收发。<br/> **新增特性**：<br/> - 支持 [分页获取本地会话](/docs/document/harmonyos/conversation_list.html#分页获取本地会话)，返回当前页会话及下一页游标。<br/> - 支持通过 `setAutoLoadAllConversations` 配置本地会话自动全量加载，默认开启；使用分页加载时建议在初始化前关闭。<br/> - 新增 [多设备群组信息更新事件](/docs/document/harmonyos/multi_device.html#监听多设备事件) `GROUP_UPDATE`，便于刷新其他设备修改的群组信息。 | 2026-11-25 | [HarmonyOS SDK 5.1.0 更新日志](/docs/document/harmonyos/releasenote.html#v5-1-0-dev-2026-11-25-开发版) |
+
+4. Flutter SDK v5.1.0 发版
+
+| 动态名称 | 动态描述 | 发布时间 | 相关文档 |
+| :----- | :------- | :------- | :------- |
+| Flutter SDK 5.1.0 开发版发布 | **重要变更**：<br/> - [本地会话列表默认不包含聊天室会话](/docs/document/flutter/conversation_list.html#会话相关选项)，如需包含，应在初始化前设置 `enableChatroomConversation: true`。<br/> - Android [登录后默认自动同步会话列表](/docs/document/flutter/initialization.html#设置登录后自动同步数据)，与 iOS 一致；如需关闭，显式配置 `ChatDataSyncType.none`。<br/> **新增特性**：<br/> - 支持 [分页获取本地会话](/docs/document/flutter/conversation_list.html#分页获取本地会话)，调用前须在初始化时设置 `autoLoadConversations: false`。<br/> - 支持通过 `loadAllConversations(isSort: ...)` 控制本地会话列表排序，默认置顶优先、按最近消息时间倒序排列。<br/> - Android 支持读取群组实际的邀请确认配置，与 iOS 一致；两端均支持多设备群组信息更新事件。<br/> - 新增 [群共享文件下载回调](/docs/document/flutter/group_attributes.html#下载共享文件)，通过 `ChatDownloadCallback` 接收下载进度及最终结果。 | 2026-11-24 | [Flutter SDK 5.1.0 更新日志](/docs/document/flutter/releasenote.html#_5-1-0-dev-2026-11-24) |
+
+5. React Native SDK v5.1.0 发版
+
+| 动态名称 | 动态描述 | 发布时间 | 相关文档 |
+| :----- | :------- | :------- | :------- |
+| React Native SDK 5.1.0 开发版发布 | **重要变更**：<br/> - [本地会话列表默认不包含聊天室会话](/docs/document/react-native/conversation_list.html#会话相关选项)，如需包含，应在初始化前设置 `enableChatroomConversation: true`。<br/> - Android [登录后默认自动同步会话列表](/docs/document/react-native/initialization.html#设置登录后自动同步数据)，与 iOS 一致；如需关闭，显式配置 `ChatDataSyncType.None`。<br/> **新增特性**：<br/> - 支持 [分页获取本地会话](/docs/document/react-native/conversation_list.html#分页获取本地会话)，调用前须在初始化时设置 `autoLoadConversations: false`。<br/> - `getAllConversations` 新增 `isSort` 参数，默认 `true`，支持获取排序或不排序的本地会话列表。<br/> - Android 支持 [读取群组实际的邀请确认配置](/docs/document/react-native/group_manage.html#邀请用户入群)，与 iOS 一致。<br/> - 两端均支持 [多设备群组信息更新事件](/docs/document/react-native/multi_device.html#监听多设备事件) `GROUP_UPDATE`，便于刷新群组信息。 | 2026-11-24 | [React Native SDK 5.1.0 更新日志](/docs/document/react-native/releasenote.html#v5-1-0-dev-2026-11-24) |
 
 ## 2026-10
 
