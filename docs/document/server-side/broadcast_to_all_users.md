@@ -22,9 +22,9 @@
 
 ## 调用频率上限
 
-1. 每 30 分钟限 1 次，不支持上调。超限上报 429 错误，即 "This request has reached api limit"。
-2. 每天限 3 次，支持联系商务上调。超限上报 403 错误，即 "broadcast message limit exceeded"。
-3. 每秒最多可向 1000 个用户发消息，不支持上调。
+1. 每 30 分钟限 1 次，支持联系声网商务上调。超限上报 429 错误，即 "This request has reached api limit"。
+2. 每天限 3 次，支持联系声网商务上调。超限上报 403 错误，即 "broadcast message limit exceeded"。
+3. 每秒最多可向 1000 个用户发消息，支持联系声网商务上调。
 
 ## 请求 URL
 
@@ -288,7 +288,7 @@ curl -X POST 'https://XXXX/app-id/{app_id}/messages/broadcast' \
 | 400      | illegal_argument | target_type can only be 'users'  | `target_type` 的值只能为 `users`。| `target_type` 的值只能为 `users`，不能传入其他值。 |
 | 400      | illegal_argument | target_type must be provided  | `target_type` 不能为空。| `target_type` 不能为空，只能传入 `users`。 |
 | 403      | forbidden_op | message broadcast service is unopened  | 未开通发送广播消息的功能配置。| 联系商务开通。 |
-| 429      | - | This request has reached api limit  | 每 30 分钟限调接口 1 次。| 该限制不支持上调，请降低发送频率。 |
+| 429      | - | This request has reached api limit  | 每 30 分钟限调接口 1 次。| 请降低发送频率，或联系声网商务申请上调。 |
 | 403      | forbidden_op | broadcast message limit exceeded  | 每天接口调用次数超限（默认 3 次）。| 联系商务上调 API 调用频率上限。 |
 
 关于其他错误，你可以参考 [响应状态码](error.html) 了解可能的原因。

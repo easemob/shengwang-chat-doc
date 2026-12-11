@@ -21,8 +21,8 @@
 
 ## 调用频率上限
 
-- 每分钟限 1 次，不支持上调，超限上报 429 错误，即 "This request has reached api limit"。
-- 每天限 50 次，支持上调，超限上报 403 错误，即 "online user broadcast limit exceeded"。
+- 每分钟限 1 次，支持联系声网商务上调，超限上报 429 错误，即 "This request has reached api limit"。
+- 每天限 50 次，支持联系声网商务上调，超限上报 403 错误，即 "online user broadcast limit exceeded"。
 
 ## 请求 URL
 
@@ -276,7 +276,7 @@ curl -X POST 'https://XXXX/app-id/{app_id}/messages/users/broadcast' \
 | 400      | invalid_request_body    | Request body is invalid. Please check body is correct. | 请求体格式不正确。 | 检查请求体内容是否合法(字段类型是否正确)。  |
 | 400      | illegal_argument | from can't be empty  | 请求参数 `from` 是空字符串。  | 输入正确的请求参数 `from` 。若不传该字段， 服务器会默认设置为 `admin`。   |
 | 400      | illegal_argument | ext must be JSONObject | 请求参数 `ext` 类型不正确。  | 输入正确的请求参数 `ext`（JSON 格式）。  |
-| 429     | - | This request has reached api limit | 每分钟限调接口 1 次。 | 该限制不支持上调，请降低发送频率。   |
+| 429     | - | This request has reached api limit | 每分钟限调接口 1 次。 | 请降低发送频率，或联系声网商务申请上调。   |
 | 403      | forbidden_op | online user broadcast limit exceeded |  每天接口调用次数超限（默认 50 次）。| 联系商务上调频率限制。 | 
 | 403      | forbidden_op | message broadcast service is unopened | 未开通发送广播消息的功能配置。| 联系商务开通。 |
 | 405       |  |   | 请求方法错误。| 该 REST API 的请求方法为 POST，请勿使用 GET、PUT 或 DELETE 等方法。 |
