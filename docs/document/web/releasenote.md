@@ -4,6 +4,10 @@ show_search_search: false
 show_callback_route: false
 ---
 
+## v5.2.1 Dev 2026-11-26
+
+修复存在多个 [置顶会话](conversation_pin.html) 时，[会话同步](conversation_list.html#登录后自动同步会话列表) 导致置顶会话被删除的问题。
+
 ## v5.2.0 Dev 2026-11-5
 
 ### 新增特性
