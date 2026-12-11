@@ -1,6 +1,6 @@
 # React-Native IM SDK 更新日志
 
-## v5.1.0 Dev
+## v5.1.0 Dev 2026-11-24
 
 React Native IM SDK 5.1.0 将 iOS 和 Android 原生 SDK 升级至 5.1.0，新增本地会话分页和排序控制，并统一两端的部分默认行为。
 
