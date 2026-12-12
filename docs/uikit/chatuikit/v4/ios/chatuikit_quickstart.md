@@ -40,7 +40,7 @@ import EaseChatUIKit
     
 // 在导入 EaseChatUIKit 库后在 appdelegate.swift 中 'func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool' 方法中添加如下代码：
 // UIKit 4.10.0 及以上版本      
- let option = ChatOptions(appId: "ExampleRequiredConfig.appId")
+ let option = ChatOptions(appId: "YOUR_IM_APP_ID")
  option.enableConsoleLog = true
  option.isAutoLogin = false
  _ = ChatUIKitClient.shared.setup(option: option)

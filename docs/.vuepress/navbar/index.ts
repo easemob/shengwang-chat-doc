@@ -8,19 +8,24 @@ export const zhNavbar = navbar([
     icon: '/nav/layers.svg',
     children: [
       {
-        text: 'Android',
-        icon: '/icon-Android.svg',
-        link: '/docs/uikit/chatuikit/v4/android/beginner_guide.html'
-      },
-      {
-        text: 'iOS',
-        icon: '/icon-iOS.svg',
-        link: '/docs/uikit/chatuikit/v4/ios/beginner_guide.html'
-      },
-      {
-        text: 'Web',
-        icon: '/icon-web.svg',
-        link: '/docs/uikit/chatuikit/v4/web/beginner_guide.html'
+        text: '平台',
+        children: [
+          {
+            text: 'Android',
+            icon: '/icon-Android.svg',
+            link: '/docs/uikit/chatuikit/v5/android/beginner_guide.html'
+          },
+          {
+            text: 'iOS',
+            icon: '/icon-iOS.svg',
+            link: '/docs/uikit/chatuikit/v5/ios/beginner_guide.html'
+          },
+          {
+            text: 'Web',
+            icon: '/icon-web.svg',
+            link: '/docs/uikit/chatuikit/v4/web/beginner_guide.html'
+          }
+        ]
       },
     ]
   },
@@ -29,20 +34,25 @@ export const zhNavbar = navbar([
     icon: '/nav/phone.svg',
     children: [
       {
-        text: 'Android',
-        icon: '/icon-Android.svg',
-        link: '/docs/callkit/android/beginner_guide.html'
-      },
-      {
-        text: 'iOS',
-        icon: '/icon-iOS.svg',
-        link: '/docs/callkit/ios/beginner_guide.html'
-      },
-      {
-        text: 'Web',
-        icon: '/icon-web.svg',
-        link: '/docs/callkit/web/beginner_guide.html'
-      },
+        text: '平台',
+        children: [
+          {
+            text: 'Android',
+            icon: '/icon-Android.svg',
+            link: '/docs/callkit/v5/android/beginner_guide.html'
+          },
+          {
+            text: 'iOS',
+            icon: '/icon-iOS.svg',
+            link: '/docs/callkit/v5/ios/beginner_guide.html'
+          },
+          {
+            text: 'Web',
+            icon: '/icon-web.svg',
+            link: '/docs/callkit/v4/web/beginner_guide.html'
+          }
+        ]
+      }
     ]
   },
   {

@@ -1,10 +1,10 @@
 ---
-title: 单群聊 UIKit
+title: 单群聊 UIKit V4
 containerClass: breadcrumb-landing
 ---
 
-# 单群聊 UIKit
+# 单群聊 UIKit V4
 
-- [Android](/uikit/chatuikit/v4/android/)
-- [iOS](/uikit/chatuikit/v4/ios/)
-- [Web](/uikit/chatuikit/v4/web/)
+- [Android](/docs/uikit/chatuikit/v4/android/)
+- [iOS](/docs/uikit/chatuikit/v4/ios/)
+- [Web](/docs/uikit/chatuikit/v4/web/)

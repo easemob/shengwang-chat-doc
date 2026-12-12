@@ -294,7 +294,7 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| Android CallKit 4.19.0 发版   | - 支持灵活配置 RTC 参数。<br/> - 支持控制是否禁用 RTC Token 验证  | 2026-2-4     | [Android CallKit 4.19.0 更新日志](/callkit/android/releasenote.html#v4-19-0)          |
+| Android CallKit 4.19.0 发版   | - 支持灵活配置 RTC 参数。<br/> - 支持控制是否禁用 RTC Token 验证  | 2026-2-4     | [Android CallKit 4.19.0 更新日志](/docs/callkit/v5/android/releasenote.html#v4-19-0)          |
 
 ## 2026-01
 
@@ -322,7 +322,7 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| Web CallKit 2.4.0 发布    | 支持在多摄像头设备上切换摄像头（注意：部分机型有兼容问题）。  | 2026-1-9       | [Web CallKit 2.4.0 更新日志](/callkit/web/releasenote.html#v2-4-0)          |
+| Web CallKit 2.4.0 发布    | 支持在多摄像头设备上切换摄像头（注意：部分机型有兼容问题）。  | 2026-1-9       | [Web CallKit 2.4.0 更新日志](/docs/callkit/v4/web/releasenote.html#v2-4-0)          |
 
 ## 2025-12
 
@@ -357,7 +357,7 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| Web CallKit 2.3.1 发布    | 增加 `useRTCToken` 参数，控制是否开启 Token 校验。  | 2025-12-4       | [Web CallKit 2.3.1 更新日志](/callkit/web/releasenote.html#v2-3-1)          |
+| Web CallKit 2.3.1 发布    | 增加 `useRTCToken` 参数，控制是否开启 Token 校验。  | 2025-12-4       | [Web CallKit 2.3.1 更新日志](/docs/callkit/v4/web/releasenote.html#v2-3-1)          |
 
 ## 2025-11
 
@@ -396,7 +396,7 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| Web CallKit 2.0.1 发布    | 新增清屏功能。  | 2025-10-27       | [Web CallKit 2.1.0 更新日志](/callkit/web/releasenote.html#v2-1-0)          |
+| Web CallKit 2.0.1 发布    | 新增清屏功能。  | 2025-10-27       | [Web CallKit 2.1.0 更新日志](/docs/callkit/v4/web/releasenote.html#v2-1-0)          |
 
 ## 2025-09
 
@@ -426,9 +426,9 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| Android CallKit 4.16.0 发布    | 从该版本开始，Android CallKit 源码使用 Kotlin 语言开发，代码迁移至 [GitHub 新 repo](https://github.com/easemob/easemob-callkit-android) 或 [Gitee](https://gitee.com/easemob-code/easemob-callkit-android) ，老版本不再维护。该版本的 CallKit 主要变更如下：<br/> - 优化了 [单群聊音视频通话的 UI 界面](/callkit/android/product_overview.html#界面效果)。<br/> - 采用 MVVM 框架设计抽离各个模块的代码，职责分离。<br/> - 合并信令，由原来三个地方合并为一处。解决了 Activity 被回收导致信令不通问题。<br/> - 在应用集成了 FCM 推送的设备上，当应用进程被杀死时，支持 [使用 Telecom](/callkit/android/telecom.html) 唤起设备，实现系统级丝滑呼叫体验。<br/> -  [群组通话的邀请界面](/callkit/android/integration.html#步骤-5-发起通话) 改为 CallKit 内部实现，不再需要开发者自己实现。<br/> - 移除 App Server 的依赖，直接由 CallKit 内部从 SDK 中获取 RTC App ID、rtcToken、UID 和 userID 映射关系等。  | 2025-8-29       | [Android CallKit 4.16.0 更新日志](/callkit/android/releasenote.html#v4-16-0)          |
-| iOS CallKit 4.16.0 发布    | 从该版本开始，iOS CallKit 源码使用 Swift 语言开发，并且支持 iOS 15.0 及以上版本，代码迁移至 [GitHub 新 repo](https://github.com/easemob/easemob-callkit-iOS) 和 [Gitee 地址](https://gitee.com/easemob-code/easemob-callkit-iOS)。老版本不再维护。<br/>该版本的 CallKit 主要变更如下：<br/> - 优化了 [单群聊音视频通话的 UI 界面](/callkit/ios/product_overview.html#界面效果)。<br/> - 单人视频通话支持[画中画](/callkit/ios/picture_in_picture.html)。<br/> - 被叫离线时，支持 [使用 LiveCommunicationKit 进行呼叫](/callkit/ios/livecommunicationkit.html)。<br/> - 优化了 [群组通话的呼叫信令交互](/callkit/ios/signaling.html#群组通话信令交互流程)。<br/> - [群组通话的邀请界面](/callkit/ios/integration.html#发起群组通话) 改为 UIKit 内部实现，不再需要开发者自己实现。<br/> - 通话使用的声网 RTC App ID 及 Token 在 CallKit 内部通过 IM SDK 接口获取，不再依赖 App Server。  | 2025-8-29       | [iOS CallKit 4.16.0 更新日志](/callkit/ios/releasenote.html#v4-16-0)          |
-| Web CallKit 2.0.1 发布    | 从该版本开始，CallKit 移到 `easemob-chat-uikit` 中，为 UIKit 的中的一个组件，代码迁移至 [GitHub 新 repo](https://github.com/easemob/easemob-uikit-react) 和 [Gitee 地址](https://gitee.com/easemob-code/easemob-uikit-react)，老版本不再维护。<br/>该版本的 CallKit 主要变更如下：<br/> - 优化了 [单群聊音视频通话的 UI 界面](/callkit/web/product_overview.html#界面效果)。<br/> - 优化了群组通话的呼叫信令交互。<br/> - [群组通话的邀请界面](/callkit/web/integration.html#发起群组通话) 改为 UIKit 内部实现，不再需要开发者自己实现。<br/> - 通话使用的声网 RTC App ID 及 Token 在 CallKit 内部通过 IM SDK 接口获取，不再依赖 App Server。  | 2025-8-29       | [Web CallKit 2.0.1 更新日志](/callkit/web/releasenote.html#v2-0-1)          |
+| Android CallKit 4.16.0 发布    | 从该版本开始，Android CallKit 源码使用 Kotlin 语言开发，代码迁移至 [GitHub 新 repo](https://github.com/easemob/easemob-callkit-android) 或 [Gitee](https://gitee.com/easemob-code/easemob-callkit-android) ，老版本不再维护。该版本的 CallKit 主要变更如下：<br/> - 优化了 [单群聊音视频通话的 UI 界面](/docs/callkit/v5/android/product_overview.html#界面效果)。<br/> - 采用 MVVM 框架设计抽离各个模块的代码，职责分离。<br/> - 合并信令，由原来三个地方合并为一处。解决了 Activity 被回收导致信令不通问题。<br/> - 在应用集成了 FCM 推送的设备上，当应用进程被杀死时，支持 [使用 Telecom](/docs/callkit/v5/android/telecom.html) 唤起设备，实现系统级丝滑呼叫体验。<br/> -  [群组通话的邀请界面](/docs/callkit/v5/android/integration.html#步骤-5-发起通话) 改为 CallKit 内部实现，不再需要开发者自己实现。<br/> - 移除 App Server 的依赖，直接由 CallKit 内部从 SDK 中获取 RTC App ID、rtcToken、UID 和 userID 映射关系等。  | 2025-8-29       | [Android CallKit 4.16.0 更新日志](/docs/callkit/v5/android/releasenote.html#v4-16-0)          |
+| iOS CallKit 4.16.0 发布    | 从该版本开始，iOS CallKit 源码使用 Swift 语言开发，并且支持 iOS 15.0 及以上版本，代码迁移至 [GitHub 新 repo](https://github.com/easemob/easemob-callkit-iOS) 和 [Gitee 地址](https://gitee.com/easemob-code/easemob-callkit-iOS)。老版本不再维护。<br/>该版本的 CallKit 主要变更如下：<br/> - 优化了 [单群聊音视频通话的 UI 界面](/docs/callkit/v5/ios/product_overview.html#界面效果)。<br/> - 单人视频通话支持[画中画](/docs/callkit/v5/ios/picture_in_picture.html)。<br/> - 被叫离线时，支持 [使用 LiveCommunicationKit 进行呼叫](/docs/callkit/v5/ios/livecommunicationkit.html)。<br/> - 优化了 [群组通话的呼叫信令交互](/docs/callkit/v5/ios/signaling.html#群组通话信令交互流程)。<br/> - [群组通话的邀请界面](/docs/callkit/v5/ios/integration.html#发起群组通话) 改为 UIKit 内部实现，不再需要开发者自己实现。<br/> - 通话使用的声网 RTC App ID 及 Token 在 CallKit 内部通过 IM SDK 接口获取，不再依赖 App Server。  | 2025-8-29       | [iOS CallKit 4.16.0 更新日志](/docs/callkit/v5/ios/releasenote.html#v4-16-0)          |
+| Web CallKit 2.0.1 发布    | 从该版本开始，CallKit 移到 `easemob-chat-uikit` 中，为 UIKit 的中的一个组件，代码迁移至 [GitHub 新 repo](https://github.com/easemob/easemob-uikit-react) 和 [Gitee 地址](https://gitee.com/easemob-code/easemob-uikit-react)，老版本不再维护。<br/>该版本的 CallKit 主要变更如下：<br/> - 优化了 [单群聊音视频通话的 UI 界面](/docs/callkit/v4/web/product_overview.html#界面效果)。<br/> - 优化了群组通话的呼叫信令交互。<br/> - [群组通话的邀请界面](/docs/callkit/v4/web/integration.html#发起群组通话) 改为 UIKit 内部实现，不再需要开发者自己实现。<br/> - 通话使用的声网 RTC App ID 及 Token 在 CallKit 内部通过 IM SDK 接口获取，不再依赖 App Server。  | 2025-8-29       | [Web CallKit 2.0.1 更新日志](/docs/callkit/v4/web/releasenote.html#v2-0-1)          |
 
 ## 2025-07
 
@@ -465,7 +465,7 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| iOS 单群聊 UIKit 4.14.0 发版   | 支持 GIF 图片消息。 | 2025-6-23       | [iOS 单群聊 UIKit 4.14.0 更新日志](/uikit/chatuikit/v2/ios/releasenote.html)          |
+| iOS 单群聊 UIKit 4.14.0 发版   | 支持 GIF 图片消息。 | 2025-6-23       | [iOS 单群聊 UIKit 4.14.0 更新日志](/docs/uikit/chatuikit/v4/ios/releasenote.html#版本-4-14-0)          |
 | Web 单群聊 UIKit 1.7.0 发版   | 增加点击消息的回调事件。 | 2025-6-9       | [Web 单群聊 UIKit 4.14.0 更新日志](/uikit/chatuikit/v2/web/releasenote.html)          |
 
 ## 2025-05
@@ -576,7 +576,7 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| SDK 4.6.0 开发版发布  | **新增特性**：<br/> - 客户端[消息撤回时支持携带自定义信息](/docs/v4/android/message_recall.html#实现方法)。<br/> - 客户端支持离线期间撤回的消息通知给接收方。<br/> - 移动端支持[自定义筛选获取本地会话列表](/docs/v4/android/conversation_list.html#获取本地所有或筛选的会话)。<br/> - 移动端支持[清除内存中的会话](/docs/v4/android/conversation_list.html#清除内存中的会话)，并举例说明如何[降低会话占用内存](/docs/v4/android/conversation_list.html#降低会话占用内存的实例)。<br/> - Android 端添加绑定推送 token 成功与否的回调。<br/> - Web/小程序端增加接口支持[获取当前用户加入和创建的聊天室](/docs/v4/web/room_manage.html#获取当前用户加入的聊天室列表)。<br/> - Web/小程序 端支持 [logger 日志不显示在控制台](/docs/v4/web/log.html#输出信息到日志文件)。 <br/>**重大变更** <br/> 1. **Android**：<br/> 从 V4.6.0 版本开始会启用 Kotlin 语言编写的新的 EaseIM App 项目与 EaseIMKIt 项目，老版本的项目将逐渐不再维护，请参考：<br/> - [EaseIMKIt 文档](/uikit/chatuikit/v2/android/chatuikit_overview.html) <br/> - EaseIM App 项目：[Github](https://github.com/easemob/easemob-demo-android) 或 [Gitee 地址](https://gitee.com/easemob-code/easemob-demo-android)。<br/> 2. **iOS**：<br/>从 V4.6.0 版本开始会启用 Swift 语言编写的新的 `EaseChatUIKit` 与 `EaseChatDemo`，老版本 Demo 和 UIKit 逐渐不再维护，请参考：<br/> - [UIKit 文档](/uikit/chatuikit/v2/ios/chatuikit_overview.html) <br/> - Demo 源码：[GitHub](https://github.com/easemob/chat-ios/tree/SwiftDemo) 或 [Gitee 地址](https://gitee.com/easemob-code/easemob-demo-ios/tree/SwiftDemo) | 2024-04-30   | <br/> - [Android 4.6.0 更新日志](/docs/v4/android/releasenote.html#v4-6-0-dev-2024-04-30-开发版)<br/> - [iOS 4.6.0 更新日志](/docs/v4/ios/releasenote.html#v4-6-0-dev-2024-04-30-开发版)<br/> - [Web 4.7.0 更新日志](/docs/v4/web/releasenote.html#v4-7-0-dev-2024-04-30-开发版)<br/> - [小程序 4.7.0 更新日志](/docs/v4/applet/releasenote.html#v4-7-0-dev-2024-04-30-开发版)。  |
+| SDK 4.6.0 开发版发布  | **新增特性**：<br/> - 客户端[消息撤回时支持携带自定义信息](/docs/v4/android/message_recall.html#实现方法)。<br/> - 客户端支持离线期间撤回的消息通知给接收方。<br/> - 移动端支持[自定义筛选获取本地会话列表](/docs/v4/android/conversation_list.html#获取本地所有或筛选的会话)。<br/> - 移动端支持[清除内存中的会话](/docs/v4/android/conversation_list.html#清除内存中的会话)，并举例说明如何[降低会话占用内存](/docs/v4/android/conversation_list.html#降低会话占用内存的实例)。<br/> - Android 端添加绑定推送 token 成功与否的回调。<br/> - Web/小程序端增加接口支持[获取当前用户加入和创建的聊天室](/docs/v4/web/room_manage.html#获取当前用户加入的聊天室列表)。<br/> - Web/小程序 端支持 [logger 日志不显示在控制台](/docs/v4/web/log.html#输出信息到日志文件)。 <br/>**重大变更** <br/> 1. **Android**：<br/> 从 V4.6.0 版本开始会启用 Kotlin 语言编写的新的 EaseIM App 项目与 EaseIMKIt 项目，老版本的项目将逐渐不再维护，请参考：<br/> - [EaseIMKIt 文档](/docs/uikit/chatuikit/v4/android/chatuikit_overview.html) <br/> - EaseIM App 项目：[Github](https://github.com/easemob/easemob-demo-android) 或 [Gitee 地址](https://gitee.com/easemob-code/easemob-demo-android)。<br/> 2. **iOS**：<br/>从 V4.6.0 版本开始会启用 Swift 语言编写的新的 `EaseChatUIKit` 与 `EaseChatDemo`，老版本 Demo 和 UIKit 逐渐不再维护，请参考：<br/> - [UIKit 文档](/docs/uikit/chatuikit/v4/ios/chatuikit_overview.html) <br/> - Demo 源码：[GitHub](https://github.com/easemob/chat-ios/tree/SwiftDemo) 或 [Gitee 地址](https://gitee.com/easemob-code/easemob-demo-ios/tree/SwiftDemo) | 2024-04-30   | <br/> - [Android 4.6.0 更新日志](/docs/v4/android/releasenote.html#v4-6-0-dev-2024-04-30-开发版)<br/> - [iOS 4.6.0 更新日志](/docs/v4/ios/releasenote.html#v4-6-0-dev-2024-04-30-开发版)<br/> - [Web 4.7.0 更新日志](/docs/v4/web/releasenote.html#v4-7-0-dev-2024-04-30-开发版)<br/> - [小程序 4.7.0 更新日志](/docs/v4/applet/releasenote.html#v4-7-0-dev-2024-04-30-开发版)。  |
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
