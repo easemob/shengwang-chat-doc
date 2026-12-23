@@ -21,7 +21,7 @@
         <div class="search-box">
           <ais-search-box
             autofocus
-            placeholder="热门搜索: 登录、消息扩展"
+            placeholder="搜索即时通讯IM 文档、API、指南..."
             show-loading-indicator
           />
           <ais-powered-by class="powered-by" />

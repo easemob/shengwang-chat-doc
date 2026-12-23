@@ -3,8 +3,11 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { ElMessage } from "element-plus";
 import Navbar from "vuepress-theme-hope/modules/navbar/components/Navbar.js";
 import { useThemeLocaleData } from "vuepress-theme-hope/composables/index";
+import { useRoute } from "vue-router";
 
 const themeData = useThemeLocaleData();
+const route = useRoute();
+const isSearchPage = computed(() => route.path.startsWith("/form/search"));
 const extraNavList = computed(() => themeData.value.extra_nav || []);
 
 const SESSION_COOKIE_NAME = "u_session_name";
@@ -115,41 +118,29 @@ const handleRegister = () => {
   window.location.href = "https://sso.shengwang.cn/login";
 };
 
-const goToShengwangHome = () => {
-  window.open("https://www.shengwang.cn", "_blank");
-};
-
 </script>
 
 <template>
   <Navbar>
     <template #startBefore>
-      <div
-        class="hide-on-phone w-43px h-22px bg-[url('/logo.svg')] bg-no-repeat bg-center bg-cover !mr-16px cursor-pointer shengwang-logo"
-        role="link"
-        tabindex="0"
-        aria-label="声网官网"
-        @click="goToShengwangHome"
-        @keydown.enter="goToShengwangHome"
-      ></div>
       <a
-        class="color-black text-18px font-500 cursor-pointer shengwang-doc-link"
-        href="https://doc.shengwang.cn/"
+        class="shengwang-brand"
+        href="https://docs.shengwang.cn/introduction"
         target="_blank"
         rel="noopener noreferrer"
-      ><span>文档中心</span></a>
-      <span class="color-#505E72 shengwang-separator">|</span>
-      <a
-        class="color-black text-18px font-500 cursor-pointer shengwang-im-link"
-        href="/"
-      ><span class="text-14px color-black font-500 shengwang-im-text">即时通讯 IM</span></a>
+        aria-label="声网文档中心"
+      >
+        <img class="shengwang-brand-logo" src="/logo.svg" alt="" />
+        <span>文档中心</span>
+      </a>
     </template>
     <template #endBefore>
-      <div class="search-box" @click="handleSearch">
+      <div v-if="!isSearchPage" class="search-box" @click="handleSearch">
         <div class="search-input-wrapper">
           <div class="search-icon"></div>
-          <div class="search-input">搜索关键词</div>
+          <div class="search-input">搜索即时通讯IM 文档、API、指南...</div>
         </div>
+        <span class="search-shortcut">⌘K</span>
       </div>
 
       <el-link v-for="item in extraNavList" :key="item.text" class="extra-link" :type="item.type" :href="item.link"
@@ -194,38 +185,24 @@ const goToShengwangHome = () => {
 </template>
 
 <style scoped>
-.shengwang-logo {
-  display: block;
+.shengwang-brand {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 8px;
+  color: #0e0f12 !important;
+  font-family: MiSans, "PingFang SC", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.shengwang-brand-logo {
   width: 43px;
   height: 22px;
   flex: 0 0 43px;
-  margin-right: 16px;
-  background: url('/logo.svg') center / cover no-repeat;
-  cursor: pointer;
-}
-
-.shengwang-doc-link,
-.shengwang-im-link {
-  color: #000 !important;
-  font-family: "PingFang SC", sans-serif !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  line-height: normal !important;
-  text-decoration: none !important;
-  cursor: pointer;
-}
-
-.shengwang-separator {
-  color: #505e72 !important;
-  font-family: "PingFang SC", sans-serif !important;
-}
-
-.shengwang-im-text {
-  color: #000 !important;
-  font-family: "PingFang SC", sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  line-height: normal !important;
+  display: block;
 }
 
 .search-box {
@@ -308,8 +285,8 @@ const goToShengwangHome = () => {
 .auth-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-left: 1rem;
+  gap: 8px;
+  margin-left: 12px;
 }
 
 .account-wrapper {
@@ -345,28 +322,30 @@ const goToShengwangHome = () => {
 .auth-link {
   border: 0;
   background: transparent;
-  color: #606466;
-  font-size: 0.875rem;
-  line-height: 1.375rem;
+  color: #5b606b;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 6px 8px;
   cursor: pointer;
 }
 
 .auth-link:hover {
-  color: var(--theme-color);
+  color: #0e0f12;
 }
 
 .auth-link-primary {
-  height: 2.125rem;
-  padding: 0 0.9375rem;
-  color: var(--theme-color) !important;
-  border-radius: 0.375rem;
-  border: 1px solid var(--theme-color);
-  background: #ecf8ff;
+  height: 32px;
+  padding: 0 12px;
+  color: #0e0f12 !important;
+  border-radius: 8px;
+  border: 1px solid #e8e6e1;
+  background: #f4f3ef;
 }
 
 .auth-link-primary:hover {
-  color: #fff !important;
-  background: var(--theme-color);
+  color: #0e0f12 !important;
+  background: #e8e7e4;
 }
 
 .account-trigger {

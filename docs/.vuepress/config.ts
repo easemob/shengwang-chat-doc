@@ -23,11 +23,11 @@ import path from 'node:path'
 // const defineDocSearchConfig: (options: DocSearchClientOptions) => void
 
 const HOME_PATH = '/'
-const HOME_TITLE = 'IM集成_IM开发文档_即时通讯接入_即时通信IM文档_环信'
+const HOME_TITLE = '即时通讯IM 概览｜声网文档中心'
 const HOME_KEYWORDS =
   'IM集成,即时通讯 IM 开发文档,即时通信IM开发文档,即时通讯接入,即时通信IM文档'
 const HOME_DESCRIPTION =
-  '即时通讯 IM 文档为您提供即时通讯IM集成全流程详解，涵盖从快速开始到深度功能开发，帮助开发者高效实现应用内即时通信IM需求。'
+  '了解即时通讯IM 的核心能力、适用场景、接入路径和相关参考资源。'
 const INNER_PAGE_TITLE_PREFIX = '即时通讯IM开发 '
 const INNER_PAGE_TITLE_SUFFIX = '｜即时通讯 IM 文档'
 const SEO_META_NAMES = new Set(['description', 'keywords'])
@@ -127,7 +127,7 @@ export default defineUserConfig({
   base: '/',
   lang: 'zh-CN',
   title: 'IM 文档',
-  head: [['link', { rel: 'icon', href: '/logo.ico' }]],
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/shengwang-favicon.svg' }]],
   description: '即时通讯 IM 文档',
   shouldPrefetch: false,
   bundler: viteBundler({

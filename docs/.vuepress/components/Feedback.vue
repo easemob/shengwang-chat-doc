@@ -1,15 +1,16 @@
 <template>
   <div class="feedback-container">
     <!-- 反馈按钮 -->
-    <div class="feedback-btn" @click="showFeedback">
+    <button class="feedback-btn" type="button" aria-label="文档反馈" @click="showFeedback">
       <ImageIcon type="feedback" class="icon" />
       <div class="text">文档反馈</div>
-    </div>
+    </button>
  
     <!-- 反馈表单 -->
     <ElDialog
       title="意见反馈"
       v-model="isFormVisible"
+      append-to-body
       :closable="true"
       :close-on-click-modal="false"
       :show-close="true"
@@ -34,7 +35,7 @@
           />
         </div>
 
-        <div class="form-item" style="margin-top: 10px;">
+        <div class="form-item">
           <div class="label">联系方式</div>
           <ElInput 
             v-model="contactInfo"
@@ -65,15 +66,17 @@
           />
         </div>
 
+      </div>
+      <template #footer>
         <div class="form-footer">
-          <div class="footer-actions" style="justify-content: center; width: 100%;">
+          <div class="footer-actions">
             <ElButton @click="closeForm">取消</ElButton>
             <ElButton type="primary" :loading="submitLoading" @click="submitFeedback">
               提交
             </ElButton>
           </div>
         </div>
-      </div>
+      </template>
     </ElDialog>
 
     <!-- 图片标记编辑器 -->
@@ -129,10 +132,13 @@ const takeScreenshot = async () => {
     document.body.classList.add('no-feedback-mask');
     // 只截取当前窗口可视区域
     let docContent = document.querySelector('.theme-hope-content')
+      || document.getElementById('main-content')
+      || document.querySelector('.instance-search-layout')
+      || document.body
     const rect = docContent.getBoundingClientRect();
     // rect.width/height 也可以进一步判断
     if (rect.height <= 100) {
-      docContent = document.getElementById('main-content')
+      docContent = document.getElementById('main-content') || document.body
     }
     
     const canvas = await html2canvas(docContent, {
@@ -147,13 +153,12 @@ const takeScreenshot = async () => {
       backgroundColor: null,
       useCORS: true
     });
-    document.body.classList.remove('no-feedback-mask');
-    
     screenshotData.value = canvas.toDataURL('image/png')
     console.log('截图完成，数据大小:', screenshotData.value.length)
   } catch (error) {
     console.error('截图失败:', error)
   } finally {
+    document.body.classList.remove('no-feedback-mask')
     screenshotLoading.value = false
   }
 }
@@ -272,71 +277,80 @@ const closeForm = () => {
 
 <style scoped>
 .feedback-container {
-  background-color: #155EEF;
-  border-radius: 25px;
+  background: transparent;
   position: fixed;
-  right: 1rem;
-  bottom: 11rem;
-  width: 50px;
+  right: 24px;
+  bottom: 24px;
+  width: auto;
   left: unset;
-  z-index: 1000;
+  z-index: 5;
 }
 
 .feedback-btn {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  border-radius: 25px;
-  padding: 10px;
-  color: white;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #e8e6e1;
+  border-radius: 8px;
+  background: #fefcf8;
+  box-shadow: 0 1px 2px rgb(14 15 18 / 6%);
+  color: #2a2c33;
   cursor: pointer;
-  transition: all 0.3s;
-  width: 50px;
-  height: 9rem;
-  box-sizing: border-box;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color .2s, border-color .2s;
 }
 
 .feedback-btn:hover {
-  background: #40a9ff;
+  border-color: #c8c9cc;
+  background: #f4f3ef;
 }
 
 .icon {
-  margin-top: 5px;
-  width: 20px;
-  height: 20px;
+  margin: 0;
+  width: 16px;
+  height: 16px;
 }
 
 .text {
-  margin-top: 7px;
-  font-size: 16px;
-  font-weight: 600;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  letter-spacing: 3px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  writing-mode: horizontal-tb;
+  letter-spacing: 0;
 }
 
 .feedback-form {
-  padding: 20px;
-  max-width: 680px;
+  padding: 0;
+  max-width: none;
   margin: 0 auto;
   box-sizing: border-box;
 }
 
 .form-item {
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 .label {
-  font-size: 14px;
-  color: #333;
-  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #0e0f12;
+  margin-bottom: 8px;
 }
 
 .screenshot-wrapper {
   position: relative;
-  height: 120px;
+  height: 96px;
   margin-top: 12px;
-  border-radius: 4px;
+  border: 1px dashed #d8d6d1;
+  border-radius: 8px;
+  background: #fbfaf7;
   overflow: hidden;
   cursor: pointer;
 }
@@ -347,7 +361,7 @@ const closeForm = () => {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(251 250 247 / 45%);
   transition: opacity 0.3s;
 }
 
@@ -362,7 +376,7 @@ const closeForm = () => {
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
-  color: white;
+  color: #2a2c33;
   z-index: 10;
 }
 
@@ -390,47 +404,40 @@ const closeForm = () => {
 
 .form-footer {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
-  margin-top: 24px;
+  margin-top: 0;
+  padding-top: 16px;
+  border-top: 1px solid #e8e6e1;
 }
 
 .footer-actions {
   display: flex;
-  gap: 24px;
-  justify-content: center;
+  gap: 8px;
+  justify-content: flex-end;
 }
 
 .footer-actions button:first-child {
-  width: 120px;
-  height: 32px;
-  border: 1px solid #d9d9d9;
-  border-radius: 4px;
-  color: #333;
+  min-width: 76px;
+  height: 34px;
+  border: 1px solid #e8e6e1;
+  border-radius: 8px;
+  color: #5b606b;
+  background: #fbfaf7;
 }
 
 .footer-actions button:last-child {
-  width: 120px;
-  height: 32px;
-  font-size: 12px;
-}
-
-.feedback-dialog {
-  max-width: 680px !important;
-  width: 100% !important;
+  min-width: 76px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 13px;
 }
 
 @media (max-width: 720px) {
-  .feedback-dialog {
-    max-width: 98vw !important;
-    width: 98vw !important;
-    min-width: unset !important;
-    margin-left: 8px !important;
-    margin-right: 8px !important;
-  }
+  .feedback-container { right: 16px; bottom: 16px; }
   .feedback-form {
-    max-width: 98vw;
-    padding: 10px 0;
+    max-width: none;
+    padding: 0;
   }
   /* FEEDBACK_OPTIONS 竖排展示 */
   .feedback-form .el-row {
@@ -441,6 +448,109 @@ const closeForm = () => {
     flex: 0 0 100%;
     width: 100%;
     margin-bottom: 0px;
+  }
+}
+</style>
+
+<style>
+.el-overlay:has(.feedback-dialog) {
+  background: rgb(14 15 18 / 26%);
+}
+
+.feedback-dialog {
+  --el-color-primary: #393b45;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(640px, calc(100vw - 32px)) !important;
+  max-width: 640px !important;
+  max-height: calc(100dvh - 64px);
+  margin: 32px auto !important;
+  padding: 24px !important;
+  overflow: hidden;
+  border: 1px solid #e8e6e1;
+  border-radius: 10px !important;
+  background: #fefcf8 !important;
+  box-shadow: 0 12px 32px rgb(14 15 18 / 12%);
+  font-family: var(--font-family);
+}
+
+.feedback-dialog .el-dialog__header {
+  flex: none;
+  margin: 0;
+  padding: 0 32px 16px 0;
+  border-bottom: 1px solid #e8e6e1;
+}
+
+.feedback-dialog .el-dialog__title {
+  color: #0e0f12;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.feedback-dialog .el-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 0;
+  color: #0e0f12;
+}
+
+.feedback-dialog .el-dialog__footer {
+  flex: none;
+  padding: 0;
+}
+
+.feedback-dialog .el-checkbox__label {
+  color: #2a2c33;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: normal;
+}
+
+.feedback-dialog .el-checkbox__inner {
+  border-color: #c8c9cc;
+}
+
+.feedback-dialog .el-checkbox__input.is-checked .el-checkbox__inner {
+  border-color: #393b45;
+  background: #393b45;
+}
+
+.feedback-dialog .el-checkbox__input.is-checked + .el-checkbox__label {
+  color: #0e0f12;
+}
+
+.feedback-dialog .el-textarea__inner,
+.feedback-dialog .el-input__wrapper {
+  border-radius: 8px;
+  background: #fbfaf7;
+  box-shadow: 0 0 0 1px #deddd8 inset;
+  font-family: var(--font-family);
+  font-size: 13px;
+}
+
+.feedback-dialog .el-textarea__inner:focus,
+.feedback-dialog .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #8a8f9a inset, 0 0 0 3px rgb(14 15 18 / 6%);
+}
+
+.feedback-dialog .el-button--primary {
+  --el-button-bg-color: #393b45;
+  --el-button-border-color: #393b45;
+  --el-button-hover-bg-color: #2a2c33;
+  --el-button-hover-border-color: #2a2c33;
+  --el-button-active-bg-color: #2a2c33;
+  --el-button-active-border-color: #2a2c33;
+}
+
+@media (max-width: 720px) {
+  .feedback-dialog {
+    width: calc(100vw - 32px) !important;
+    max-height: calc(100dvh - 32px);
+    margin: 16px auto !important;
+    padding: 20px !important;
   }
 }
 </style>

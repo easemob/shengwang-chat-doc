@@ -2,6 +2,7 @@
   <div class="image-marker-container">
     <ElDialog
       v-model="isVisible"
+      append-to-body
       title="图片标记"
       :width="dialogWidth"
       :show-close="false"
