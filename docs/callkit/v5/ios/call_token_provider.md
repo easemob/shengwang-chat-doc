@@ -20,7 +20,18 @@ CallKit 支持以下两种 RTC 凭证提供方式。请在应用启动时选择�
 | RTC Token 和 uid | 由 IM SDK 提供 | 通过 `getRTCToken(withChannel:)` 提供 |
 | RTC uid 到 IM userId 的映射 | 由 IM SDK 提供 | 通过 `getRelations(rtc:)` 提供 |
 
-**两种初始化方式需二选一。** RTC 引擎创建后，不支持更换 RTC App ID 或切换凭证来源。如果引擎已通过默认方式创建，再调用 `setup(config, tokenProvider:)` 会直接返回。此时需要重启应用，并在 RTC 引擎创建前通过 `CallTokenProvider` 方式初始化。
+**两种初始化方式需二选一，请在 RTC 引擎创建前确定凭证来源。** RTC 引擎创建后，不支持更换 RTC App ID 或切换凭证来源。如果引擎已通过默认方式创建，再调用 `setup(config, tokenProvider:)` 会直接返回。如需改用 `CallTokenProvider`，请重启应用，并在 RTC 引擎创建前调用该方法完成初始化。
+
+### RTC Token 过期与续期
+
+**默认方式下，CallKit 不根据 IM SDK 返回的 RTC Token 过期时间进行本地过期判断或定时续期，而是依赖 RTC SDK 的回调触发刷新：**
+
+- `rtcEngine(_:tokenPrivilegeWillExpire:)`：RTC Token 即将过期时，CallKit 从 IM SDK 获取新凭证，并调用 RTC SDK 的 `renewToken(_:)`。
+- `rtcEngineRequestToken(_:)`：RTC Token 已过期时，CallKit 从 IM SDK 获取新凭证，并尝试重新加入当前频道。RTC 连接状态回调中的 `.reasonTokenExpired` 也会触发同一处理流程。
+
+这不表示应用需要自行接管默认方式的续期流程；CallKit 已实现上述 RTC SDK 回调。RTC Token 与 IM 用户 Token 是两套独立凭证，IM 用户 Token 的续期仍按 IM SDK 的流程处理。
+
+**自定义 `CallTokenProvider` 方式有独立的凭证管理逻辑。** 当前实现会使用 Provider 返回的 `expiration` 判断凭证有效期，并在非空 Token 过期前约 5 分钟请求续期，同时响应 RTC SDK 的 Token 回调。下文关于 `expiration` 和提前续期的说明仅适用于此方式，不能用于默认从 IM SDK 获取凭证的方式。
 
 ## API 说明
 

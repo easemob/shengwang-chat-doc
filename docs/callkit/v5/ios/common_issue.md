@@ -16,3 +16,14 @@
 
 登出 IM 账号的时候需要调用 `CallKitManager.shared.cleanUserDefaults()` 方法清理 CallKit 相关的持久化数据，这些数据在 app 在后台或者锁屏时供 CallKit 通信加入 RTC 频道使用。
 
+## 5. RTC Token 过期如何处理？
+
+默认从 IM SDK 获取 RTC 凭证时，CallKit 不根据凭证中的过期时间自行判断 RTC Token 是否过期，也不据此启动定时续期。RTC Token 的过期状态仍由 RTC SDK 判断，并通过以下回调通知 CallKit：
+
+- `rtcEngine(_:tokenPrivilegeWillExpire:)`：Token 即将过期，CallKit 请求新凭证并调用 `renewToken(_:)`。
+- `rtcEngineRequestToken(_:)`：Token 已过期，CallKit 请求新凭证并尝试重新加入频道；RTC 连接状态中的 `.reasonTokenExpired` 也会触发这一处理。
+
+默认方式已由 CallKit 实现上述回调处理，无需应用根据 IM SDK 返回的过期时间另设续期定时器。排查续期失败时，应检查 RTC SDK 回调、IM 连接状态及凭证获取错误。IM 用户 Token 的续期属于 IM SDK 的鉴权流程，与 RTC Token 分开处理。
+
+若使用自定义 `CallTokenProvider`，当前实现还会根据 Provider 返回的 `expiration` 提前请求新凭证，详见 [RTC Token 过期与续期](call_token_provider.html#rtc-token-过期与续期)。
+
