@@ -197,7 +197,7 @@ const ChatApp = () => {
 
 | 参数 | 类型 | 默认值 | 描述 |
 | :-- | :-- | :-- | :-- |
-| `Id` | String | - | **必需**，项目的 App ID |
+| `appId` | String | - | **必需**，声网项目的 IM App ID |
 | `userId` | String | - | 用户 ID，若提供则自动登录 |
 | `token` | String | - | 用户 Token，与 `userId` 配合进行自动登录（推荐） |
 | `password` | String | - | 用户密码，与 `userId` 配合进行自动登录 |

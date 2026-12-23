@@ -51,7 +51,7 @@ const PLATFORM_ICON_MAP = {
   }
 };
 
-const options = [
+const allOptions = [
   {
     label: "平台",
     options: [
@@ -72,6 +72,15 @@ const options = [
 ];
 
 const platform = ref("android");
+const kitVersion = ref("v5");
+const versionOptions = computed(() =>
+  ['v4', 'v5'].filter(version => version !== 'v5' || platform.value !== 'web')
+);
+const versionLabel = computed(() => `${kitVersion.value.slice(1)}.x`);
+const options = computed(() => [{
+  ...allOptions[0],
+  options: allOptions[0].options.filter(item => kitVersion.value !== 'v5' || item.value !== 'web'),
+}]);
 const platformIcon = computed(
   () => PLATFORM_ICON_MAP[platform.value]?.icon
 );
@@ -88,70 +97,104 @@ watch(
     if (currentPath.indexOf("/callkit") == 0 || currentPath.indexOf("/docs/callkit") == 0) {
       const splitRoute = currentPath.split("/");
       if (splitRoute[1] === "docs") splitRoute.splice(1, 1);
-      platform.value = splitRoute[2];
+      kitVersion.value = splitRoute[2];
+      platform.value = splitRoute[3];
     }
   },
   { immediate: true }
 );
 
 // 切换平台，如果有相同路径的route就直接跳转
+const getRoutePaths = (routes: typeof router.options.routes, parentPath = ''): string[] =>
+  routes.flatMap(item => {
+    const path = item.path.startsWith('/') ? item.path : `${parentPath}/${item.path}`;
+    return [path, ...(item.children ? getRoutePaths(item.children, path) : [])];
+  });
+
 const onChange = (platform) => {
-  const nextPlatformDocRouters = router.options.routes
-    .filter(
-      (item) =>
-        item.hasOwnProperty("name") &&
-        item?.path.indexOf(`/docs/callkit/${platform}`) == 0
-    )
-    .map((item) => item.path);
+  const nextPlatformDocRouters = getRoutePaths(router.options.routes);
 
   let newPath = getCurrentPath().split("/");
   if (newPath[1] !== "docs") newPath.splice(1, 0, "docs");
-  newPath[3] = platform;
+  newPath[4] = platform;
   const nextPathPath = newPath.join("/");
 
   if (nextPlatformDocRouters.indexOf(nextPathPath) > -1) {
     router.push(nextPathPath);
   } else {
-    router.push(`/docs/callkit/${platform}/product_overview.html`);
+    router.push(`/docs/callkit/${kitVersion.value}/${platform}/product_overview.html`);
   }
+};
+
+// 与 SDK 一致，切换版本后进入当前平台对应版本的快速开始。
+const onVersionChange = (version: string) => {
+  if (!versionOptions.value.includes(version)) return;
+  router.push(`/docs/callkit/${version}/${platform.value}/quickstart.html`);
 };
 </script>
 
 <template>
-  <el-select v-model="platform" @change="onChange" placeholder="请选择" placement="bottom-end" popper-class="platform-select-dropdown">
-    <template #prefix>
-      <img width="20" height="20" :src="platformIcon" />
-    </template>
-    <el-option-group
-      v-for="group in options"
-      :key="group.label"
-      :label="group.label"
-    >
-      <el-option
-        v-for="item in group.options"
-        :key="item.value"
-        :label="item.label"
-        :value="item.value"
-        class="option-content"
+  <div class="platform-version-switch">
+    <el-select v-model="platform" class="platform-select" @change="onChange" placeholder="请选择" placement="bottom-end" popper-class="platform-select-dropdown">
+      <template #prefix>
+        <img width="20" height="20" :src="platformIcon" />
+      </template>
+      <el-option-group
+        v-for="group in options"
+        :key="group.label"
+        :label="group.label"
       >
-        <span class="label-icon">
-          <img
-            class="default"
-            width="20"
-            height="20"
-            :src="PLATFORM_ICON_MAP[item.value]?.icon"
-          />
-          <img
-            class="active"
-            width="20"
-            height="20"
-            :src="PLATFORM_ICON_MAP[item.value]?.activeIcon"
-          />
-        </span>
-        <span>{{ item.label }}</span>
-      </el-option>
-    </el-option-group>
-  </el-select>
+        <el-option
+          v-for="item in group.options"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+          class="option-content"
+        >
+          <span class="label-icon">
+            <img
+              class="default"
+              width="20"
+              height="20"
+              :src="PLATFORM_ICON_MAP[item.value]?.icon"
+            />
+            <img
+              class="active"
+              width="20"
+              height="20"
+              :src="PLATFORM_ICON_MAP[item.value]?.activeIcon"
+            />
+          </span>
+          <span>{{ item.label }}</span>
+        </el-option>
+      </el-option-group>
+    </el-select>
+    <el-dropdown
+      v-if="versionOptions.length > 1"
+      class="version-dropdown"
+      trigger="click"
+      popper-class="version-dropdown-menu"
+      @command="onVersionChange"
+    >
+      <button type="button" class="version-trigger" aria-label="选择 CallKit 文档版本">
+        <span>{{ versionLabel }}</span>
+        <i class="version-trigger-arrow" aria-hidden="true" />
+      </button>
+      <template #dropdown>
+        <el-dropdown-menu>
+          <el-dropdown-item
+            v-for="version in versionOptions"
+            :key="version"
+            :command="version"
+            :class="{ 'is-active-version': version === kitVersion }"
+          >
+            {{ version.slice(1) }}.x
+          </el-dropdown-item>
+        </el-dropdown-menu>
+      </template>
+    </el-dropdown>
+    <span v-else class="version-fixed">{{ versionLabel }}</span>
+  </div>
 </template>
 
 <style lang="scss" scope>

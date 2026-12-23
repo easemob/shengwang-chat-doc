@@ -109,7 +109,7 @@
       <SidebarLinks :config="visibleSidebarItems" />
     </template>
     <template #top>
-      <div class="sidebar-header" :class="{'pt20':isNull}">
+      <div class="sidebar-header" :class="{'pt20':isNull, 'callkit-sidebar-header':showCallKitSwitch}">
         <span class="sidebar-title">{{title}}</span>
         <div v-show="showPlatformSwitch" class="platform-switch">
           <ClientOnly>
@@ -157,6 +157,14 @@
     .platform-switch {
       flex: 1 1 auto;
       min-width: 0;
+    }
+
+    &.callkit-sidebar-header {
+      padding-inline: 1rem;
+
+      .sidebar-title {
+        margin-right: .25rem;
+      }
     }
 
     &.pt20 {

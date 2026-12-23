@@ -7,9 +7,11 @@ const getSubDirectories = (dir) =>
 const CHAT_DOC_PATH = path.resolve(__dirname, "../../uikit/chatuikit/v2");
 const CHATROOM_DOC_PATH = path.resolve(__dirname, "../../uikit/chatroomuikit");
 const CHAT_V4_DOC_PATH = path.resolve(__dirname, "../../uikit/chatuikit/v4");
+const CHAT_V5_DOC_PATH = path.resolve(__dirname, "../../uikit/chatuikit/v5");
 const chatroomPlatformList = getSubDirectories(CHATROOM_DOC_PATH);
 
-const chatUikitV4Sidebar = [
+// V4 and V5 share the native navigation structure; absent pages are filtered below.
+const chatUikitNativeSidebar = [
   { text: "入门指引", link: "beginner_guide.html" },
   { text: "产品概述", link: "chatuikit_overview.html", only: ["ios"] },
   {
@@ -96,7 +98,7 @@ const chatUikitV4Sidebar = [
   { text: "初始化", link: "chatuikit_initialization.html", only: ["android", "harmonyos"] },
   { text: "页面标题栏", link: "chatuikit_custom_titlebar.html", only: ["android", "harmonyos", "flutter"]},
   { text: "页面导航栏", link: "chatuikit_custom_titlebar.html", only: ["react-native"]},
-  { text: "集成单群聊 UIKit", link: "chatuikit_integrated.html", only: ["react-native", "flutter"] },
+  { text: "集成单群聊 UIKit", link: "chatuikit_integrated.html", only: ["android", "react-native", "flutter"] },
   {
       text: "会话列表",
       collapsible: true,
@@ -156,6 +158,7 @@ const chatUikitV4Sidebar = [
   },
   { text: "国际化", link: "chatuikit_internationalization.html", only: ["android", "react-native"] },
   { text: "主题", link: "chatuikit_theme.html", only: ["android", "harmonyos", "react-native", "flutter"]},
+  { text: "全局配置", link: "chatuikit_global_setting.html", only: ["android"] },
   { text: "进阶用法", link: "chatuikit_advancedusage.html", only: ["android", "react-native", "flutter"] },
   // { text: "更新日志", link: "releasenote.html",  except: ["uniapp"]},
   // { text: "设计指南", link: "chatuikit_design_guide.html", only: ["android", "harmonyos", "react-native", "flutter"]},
@@ -700,6 +703,11 @@ export const CHAT_UIKIT_SIDEBAR = buildChatUikitSidebar(CHAT_DOC_PATH, "v2");
 export const CHAT_UIKIT_V4_SIDEBAR = buildChatUikitSidebar(
   CHAT_V4_DOC_PATH,
   "v4",
-  chatUikitV4Sidebar
+  chatUikitNativeSidebar
+);
+export const CHAT_UIKIT_V5_SIDEBAR = buildChatUikitSidebar(
+  CHAT_V5_DOC_PATH,
+  "v5",
+  chatUikitNativeSidebar
 );
 export const CHATROOM_UIKIT_SIDEBAR = buildChatroomUikitSidebar();
