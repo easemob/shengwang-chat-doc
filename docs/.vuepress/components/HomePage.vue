@@ -17,6 +17,7 @@
                 <p>{{ group.title }}</p>
                 <template v-for="item in group.items" :key="item.text">
                   <button v-if="item.download" type="button" class="sidebar-link" @click="downloadDialogVisible = true">{{ item.text }}</button>
+                  <a v-else-if="item.external" class="sidebar-link" :href="item.href" target="_blank" rel="noopener noreferrer">{{ item.text }}</a>
                   <RouterLink v-else-if="item.href" class="sidebar-link" :to="item.href">{{ item.text }}</RouterLink>
                 </template>
               </div>
@@ -276,7 +277,7 @@ const pricingEntries = [
   { title: "套餐对比", description: "对比免费版、专业版和旗舰版的功能与配额。", href: "/docs/product/product_package_feature.html" },
 ];
 
-const navigationGroups: { title: string; items: { text: string; href?: string; download?: boolean }[] }[] = [
+const navigationGroups: { title: string; items: { text: string; href?: string; download?: boolean; external?: boolean }[] }[] = [
   { title: "快速开始", items: [
     { text: "实现收发消息", href: "/docs/document/android/quickstart.html" },
     { text: "UIKit", href: "/docs/uikit/chatuikit/v4/android/beginner_guide.html" },
@@ -291,6 +292,9 @@ const navigationGroups: { title: string; items: { text: string; href?: string; d
     { text: "群组管理", href: "/docs/document/android/group_overview.html" },
     { text: "聊天室管理", href: "/docs/document/android/room_overview.html" },
     { text: "离线消息推送", href: "/docs/document/android/push/push_overview.html" },
+  ] },
+  { title: "场景实践", items: [
+    { text: "1v1 音视频通话场景", href: "https://docs.shengwang.cn/solutions/one-to-one-live", external: true },
   ] },
   { title: "参考", items: [
     { text: "下载", download: true },
@@ -594,7 +598,7 @@ const platforms = [
 .product-table-wrap th:nth-child(2), .product-table-wrap td:nth-child(2) { width: 22%; }
 .product-table-wrap th:nth-child(3), .product-table-wrap td:nth-child(3) { width: 27%; }
 .product-table-wrap th:nth-child(4), .product-table-wrap td:nth-child(4) { width: 35%; }
-.product-table-wrap tbody th { border-top: 1px solid #0e0f1213; background: transparent; font-size: 15.2px; line-height: 1.7; white-space: normal; }
+.product-table-wrap tbody th { border-top: 1px solid #0e0f1213; background: transparent; font-size: 15.2px; font-weight: 400; line-height: 1.7; white-space: normal; }
 @media (max-width: 740px) {
   .overview-content { padding-top: 32px; padding-bottom: 72px; }
   .entry-grid, .demo-grid { grid-template-columns: 1fr; }
