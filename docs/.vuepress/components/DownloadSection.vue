@@ -99,12 +99,12 @@
 import { computed, ref } from "vue";
 
 const latestSDKDownloadInfo = [
-  ["Android", "Java", "v5.0.0", "com.hyphenate.chat", "a97c03af8b2040dea043b3c401fb361a", "2026-08-12", "/docs/document/android/releasenote.html#v5-0-0-dev-2026-8-12", "https://download-sdk.oss-cn-beijing.aliyuncs.com/downloads/easemob-sdk-5.0.0.zip", "-"],
-  ["iOS", "Objective-C/swift", "v5.0.0", "-", "738f559047c0fea40a7cbe82598bcf36", "2026-08-12", "/docs/document/ios/releasenote.html#v5-0-0-dev-2026-8-12", "https://downloadsdk.easesdk.com/downloads/iOS_IM_SDK_V5.0.0.zip", "-"],
-   ["Web/小程序/uni-app", "TypeScript", "v5.1.1", "-", "ddd0fc009a6495eefb900056ed186b60", "2026-9-10", "/docs/document/web/releasenote.html#v5-1-1-dev-2026-9-10", "https://downloads.easemob.com/downloads/WEB_SDK/5.1.1/websdk.zip", "-"],
-  ["HarmonyOS", "TypeScript", "v1.13.0", "@easemob/chatsdk", "2ec37112f5a080d437821e35943285e2", "2026-06-25", "/docs/document/harmonyos/releasenote.html#v1-13-0-dev-2026-6-24-%E5%BC%80%E5%8F%91%E7%89%88", "https://downloadsdk.easesdk.com/downloads/HarmonySDK/chatsdk-1.13.0.har", "-"],
-  ["Flutter", "Dart", "v4.19.3", "-", "-", "2026-06-12", "/docs/document/flutter/releasenote.html#_4-19-3-2026-6-12", "https://pub.dev/packages/im_flutter_sdk", "等同于\n稳定版"],
-  ["React Native", "TypeScript", "v1.15.2", "-", "-", "2026-06-02", "/docs/document/react-native/releasenote.html#v1-15-2-2026-06-02", "https://www.npmjs.com/package/react-native-chat-sdk", "等同于\n稳定版"],
+  ["Android", "Java", "v5.2.1", "com.hyphenate.chat", "c9057988f0397e3d3df4c71915c7ff2c", "2026-11-5", "/docs/document/android/releasenote.html#v5-2-1-dev-2026-11-5", "https://download-sdk.oss-cn-beijing.aliyuncs.com/downloads/easemob-sdk-5.0.0.zip", "-"],
+  ["iOS", "Objective-C/swift", "v5.2.0", "-", "441e3db22cc11579a2cf94891db1e8e3", "2026-11-5", "/docs/document/ios/releasenote.html#v5-2-0-dev-2026-11-5", "https://downloadsdk.easesdk.com/downloads/iOS_IM_SDK_V5.0.0.zip", "-"],
+  ["Web/小程序/uni-app", "TypeScript", "v5.2.1", "-", "4b73974b163d5e405084479d1d29a68b", "2026-11-26", "/docs/document/web/releasenote.html#v5-2-1-dev-2026-11-26", "https://downloads.easemob.com/downloads/WEB_SDK/5.1.1/websdk.zip", "-"],
+  ["HarmonyOS", "TypeScript", "v5.1.0", "@easemob/chatsdk", "7040be1d93257cd42979e38e20b0441c", "2026-11-25", "/docs/document/harmonyos/releasenote.html#v5-1-0-dev-2026-11-25-开发版", "https://downloadsdk.easesdk.com/downloads/HarmonySDK/chatsdk-1.13.0.har", "-"],
+  ["Flutter", "Dart", "v5.1.0", "-", "-", "2026-11-24", "/docs/document/flutter/releasenote.html#_5-1-0-dev-2026-11-24", "https://pub.dev/packages/im_flutter_sdk", "-"],
+  ["React Native", "TypeScript", "v5.1.0", "-", "-", "2026-11-24", "/docs/document/react-native/releasenote.html#v5-1-0-dev-2026-11-24", "https://www.npmjs.com/package/react-native-chat-sdk", "-"],
   ["Unity", "C-Sharp", "1.4.1", "-", "40b109c90294f288a22e382519bf3696", "2026-04-14", "/docs/document/unity/releasenote.html#v1-4-1-2026-4-14", "https://downloadsdk.easemob.com/downloads/SDK/Unity/Easemob/chat_unity_sdk1.4.1.unitypackage", "等同于\n稳定版"]
 ].map(([platform, language, version, packageName, md5, updateTime, releaseNote, downloadLink, remark]) => ({ platform, language, version, package: packageName, md5, updateTime, releaseNote, downloadLink, remark }));
 

@@ -6,7 +6,6 @@ const getSubDirectories = (dir) =>
     .readdirSync(dir)
     .filter((item) => fs.statSync(path.join(dir, item)).isDirectory());
 const CALL_DOC_PATH = path.resolve(__dirname, "../../callkit");
-const callKitPlatformList = getSubDirectories(CALL_DOC_PATH);
 
 const callKitSidebar = [
   { text: "入门指引", link: "beginner_guide.html" },
@@ -27,7 +26,8 @@ const callKitSidebar = [
   { type: "separator" } as any,
   { text: "CallKit 架构", link: "architecture.html" },
   { text: "集成 CallKit", link: "integration.html" },
-  { text: "自有 RTC 凭证", link: "rtc_credential_management.html" },
+  { text: "RTC 凭证管理", link: "rtc_credential_management.html", except: ["ios"] },
+  { text: "自有 RTC 凭证", link: "call_token_provider.html", only: ["ios"] },
   { text: "权限", link: "permission.html", only: ["android"] },
   { text: "使用 LiveCommunicationKit", link: "livecommunicationkit.html", only: ["ios"]},
   { text: "画中画", link: "picture_in_picture.html", only: ["ios"] },
@@ -42,16 +42,25 @@ const callKitSidebar = [
   { text: "设计指南", link: "design_guide.html" },
 ];
 
-function buildCallKitSidebar() {
+function buildCallKitSidebar(version: "v4" | "v5") {
   const result = {};
+  const docPath = path.join(CALL_DOC_PATH, version);
+  const callKitPlatformList = getSubDirectories(docPath);
   callKitPlatformList.forEach((platform) => {
     const sidebarItems = callKitSidebar
       .map((sidebar) =>
-        handleSidebarItem(platform, sidebar, CALL_DOC_PATH, "callkit")
+        handleSidebarItem(
+          platform,
+          version === "v4" && platform === "ios" && sidebar.link === "call_token_provider.html"
+            ? { ...sidebar, text: "RTC 凭证管理", link: "rtc_credential_management.html" }
+            : sidebar,
+          docPath,
+          `callkit/${version}`
+        )
       )
       .filter((s) => s);
-    result[`/docs/callkit/${platform}/`] = sidebarItems;
-    result[`/callkit/${platform}/`] = sidebarItems;
+    result[`/docs/callkit/${version}/${platform}/`] = sidebarItems;
+    result[`/callkit/${version}/${platform}/`] = sidebarItems;
   });
   return result;
 }
@@ -102,4 +111,6 @@ function handleSidebarItem(platform, sidebar, docPath, kitType) {
   }
 }
 
-export const CALL_KIT_SIDEBAR = buildCallKitSidebar();
+export const CALL_KIT_V4_SIDEBAR = buildCallKitSidebar("v4");
+export const CALL_KIT_V5_SIDEBAR = buildCallKitSidebar("v5");
+export const CALL_KIT_SIDEBAR = { ...CALL_KIT_V4_SIDEBAR, ...CALL_KIT_V5_SIDEBAR };
