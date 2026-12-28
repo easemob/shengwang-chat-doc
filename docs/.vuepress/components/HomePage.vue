@@ -285,7 +285,7 @@ const navigationGroups: { title: string; items: { text: string; href?: string; d
   { title: "快速开始", items: [
     { text: "实现收发消息", href: "/docs/document/android/quickstart.html" },
     { text: "UIKit", href: "/docs/uikit/chatuikit/v4/android/beginner_guide.html" },
-    { text: "CallKit", href: "/docs/callkit/android/beginner_guide.html" },
+    { text: "CallKit", href: "/docs/callkit/v5/android/beginner_guide.html" },
   ] },
   { title: "开发与集成", items: [
     { text: "接入准备", href: "/docs/product/enable_im.html" },
