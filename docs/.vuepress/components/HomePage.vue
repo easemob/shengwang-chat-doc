@@ -94,12 +94,12 @@
                   <span class="entry-description">按平台选择 IM SDK 和可用历史版本。</span>
                   <svg class="entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </button>
-                <RouterLink class="entry-card" to="/docs/uikit/chatuikit/v4/android/beginner_guide.html">
+                <RouterLink class="entry-card" to="/docs/uikit/chatuikit/v5/android/beginner_guide.html">
                   <span class="entry-title">单群聊 UIKit</span>
                   <span class="entry-description">使用即时通讯 UI 组件库实现单群聊。</span>
                   <svg class="entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </RouterLink>
-                <RouterLink class="entry-card" to="/docs/callkit/android/beginner_guide.html">
+                <RouterLink class="entry-card" to="/docs/callkit/v5/android/beginner_guide.html">
                   <span class="entry-title">CallKit</span>
                   <span class="entry-description">使用 Call 组件库实现 1v1 视频通话。</span>
                   <svg class="entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -198,15 +198,11 @@
           </section>
           <section aria-labelledby="legacy-docs" class="overview-section">
             <h2 id="legacy-docs">历史文档</h2>
-            <div class="entry-grid">
-              <RouterLink class="entry-card" to="/sdk/android/document_index.html">
-                <span class="entry-title">SDK v1.x</span>
-                <span class="entry-description">查看 SDK v1.x 版本文档。</span>
-                <svg class="entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
-              </RouterLink>
-              <RouterLink class="entry-card" to="/docs/uikit/chatuikit/v2/android/chatuikit_overview.html">
-                <span class="entry-title">UIKit v2.x</span>
-                <span class="entry-description">查看 UIKit v2.x 版本文档。</span>
+            <p>如果你使用的是早期版本的 SDK 或组件库，请选择对应的版本查看文档。</p>
+            <div class="entry-grid legacy-grid">
+              <RouterLink v-for="entry in legacyEntries" :key="entry.href" class="entry-card" :to="entry.href">
+                <span class="entry-title">{{ entry.title }}</span>
+                <span class="entry-description">{{ entry.description }}</span>
                 <svg class="entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
               </RouterLink>
             </div>
@@ -270,6 +266,14 @@ onBeforeUnmount(() => {
   window.removeEventListener("scroll", updateActiveHeading);
 });
 
+const legacyEntries = [
+  { title: "SDK 4.x", description: "按平台查看 IM SDK 集成指南。", href: "/docs/sdk/v4.html" },
+  { title: "UIKit 4.x", description: "查看单群聊界面集成与定制指南。", href: "/docs/uikit/chatuikit/v4/" },
+  { title: "CallKit 4.x", description: "查看音视频通话组件集成指南。", href: "/docs/callkit/v4/" },
+  { title: "SDK 1.x", description: "查看 IM SDK 1.x 文档指引。", href: "/docs/sdk/android/document_index.html" },
+  { title: "UIKit 2.x", description: "按平台查看单群聊 UIKit 2.x 文档。", href: "/docs/uikit/chatuikit/v2/" },
+];
+
 const additionalEntries = [
   { title: "客户端 API", description: "按平台查找全部 IM 客户端接口。", href: "/docs/document/android/apireference.html" },
   { title: "RESTful API", description: "查看 IM 用户、群组、聊天室等服务端 RESTful API。", href: "/docs/document/server-side/overview.html" },
@@ -284,7 +288,7 @@ const pricingEntries = [
 const navigationGroups: { title: string; items: { text: string; href?: string; download?: boolean; external?: boolean }[] }[] = [
   { title: "快速开始", items: [
     { text: "实现收发消息", href: "/docs/document/android/quickstart.html" },
-    { text: "UIKit", href: "/docs/uikit/chatuikit/v4/android/beginner_guide.html" },
+    { text: "UIKit", href: "/docs/uikit/chatuikit/v5/android/beginner_guide.html" },
     { text: "CallKit", href: "/docs/callkit/v5/android/beginner_guide.html" },
   ] },
   { title: "开发与集成", items: [
@@ -538,6 +542,7 @@ const platforms = [
 .more-label { margin: 20px 0; color: #2a2c33; font-size: 16px; line-height: 1.7; }
 .more-label strong { font-weight: 500; }
 .entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.legacy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .entry-card {
   position: relative;
   box-sizing: border-box;
