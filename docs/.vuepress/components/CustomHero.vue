@@ -23,7 +23,7 @@
             旧版本文档已停止维护，不再更新。如需查阅以下历史文档，请点击对应链接：
             <ul>
               <li>
-                <a href="/docs/sdk/android/document_index.html">SDK v1.x 文档</a>。
+                <a href="https://im.shengwang.cn/docs/sdk/android/document_index.html">SDK v1.x 文档</a>。
               </li>
               <li>
                 <a href="/docs/uikit/chatuikit/v2/android/chatuikit_overview.html">UIKit v2.x 文档</a>。

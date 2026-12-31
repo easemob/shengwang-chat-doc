@@ -20,7 +20,7 @@
 各类消息均按照以下流程发送：
 
 1. 调用 `ChatMessage` 对应的命名构造方法，设置消息内容、目标会话 ID 和会话类型。
-2. 按业务需要设置扩展字段、已读回执、仅在线投递、定向接收成员、聊天室消息优先级或回调环境等可选属性。
+2. 按业务需要设置扩展字段、已读回执、仅在线投递、定向接收成员、聊天室消息优先级等可选属性。
 3. 如需监听最终发送结果或附件上传进度，调用 `ChatManager.addMessageEvent` 注册 `ChatMessageEvent`。
 4. 调用 `ChatManager.sendMessage` 发起发送。
 5. 页面或组件销毁时，调用 `ChatManager.removeMessageEvent` 移除监听器。

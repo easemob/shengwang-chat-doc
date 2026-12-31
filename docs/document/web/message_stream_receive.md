@@ -245,7 +245,6 @@ UI 使用建议如下：
 | [消息撤回](message_recall.html) | 支持 | 撤回已发送消息。 |
 | [消息单向删除](message_delete.html#单向删除服务端的历史消息) | 支持 | 仅删除当前用户侧的消息记录。 |
 | [消息编辑](message_modify.html) | 支持 | 编辑已发送消息内容。 |
-| [消息搜索](message_search.html) | 不支持 | 在本地或会话中搜索消息。 |
 | [会话未读数](conversation_unread.html) | 支持 | 将消息计入会话未读数。 |
 | 会话最后一条消息 | 支持 | 作为会话最后一条消息展示。 |
 | [离线推送](/docs/document/web/push/push_overview.html) | 部分支持 | 浏览器 Web 端不提供原生离线推送；自 SDK 5.1.2 起，uni-app App 可通过 uni-app 原生推送插件接入离线推送，详见[uni-app 原生离线推送集成](/docs/document/web/push/uniapp_push.html)。 |

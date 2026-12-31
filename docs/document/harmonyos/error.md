@@ -1,7 +1,3 @@
----
-containerClass: harmonyos-error-page
----
-
 # 错误码
 
 本文介绍即时通讯 IM HarmonyOS SDK 中接口调用或事件返回的错误码。开发者可以根据错误码判断失败原因，并参考对应的解决方法进行处理。
@@ -107,7 +103,6 @@ ChatClient.getInstance().loginWithToken(userId, token)
 | 406 | `FILE_CONTENT_IMPROPER` | 消息附件或群组共享文件内容不合规。 | 选择合规文件后重新发送或上传。 |
 | 407 | `FILE_IS_EXPIRED` | 消息附件或群组共享文件已过期。文件默认存储 7 天。 | 使用有效文件；如需延长存储时间，请联系声网商务。 |
 | 408 | `FILE_DURATION_TOO_LONG` | 语音文件时长超过限制。 | 缩短语音文件时长后重试。 |
-| 409 | `FILE_VOICE_TO_TEXT_FAILED` | 语音转文字失败。 | 检查语音文件是否有效，并结合 SDK 日志排查。 |
 | 500 | `MESSAGE_INVALID` | 消息无效。例如，消息对象、消息 ID 或消息体无效，或者消息发送方与当前登录用户不一致。 | 检查消息构造过程、消息 ID、发送方和消息体。 |
 | 501 | `MESSAGE_INCLUDE_ILLEGAL_CONTENT` | 消息含有非法内容：如果消息被过滤系统识别为非法消息时返回该错误。 | 请根据错误说明检查调用条件。 |
 | 502 | `MESSAGE_SEND_TRAFFIC_LIMIT` | 消息发送过快，触发限流。 | 降低消息发送频率后重试。 |

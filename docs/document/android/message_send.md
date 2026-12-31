@@ -1,8 +1,3 @@
----
-title: 发送消息
-show_callback_route: false
----
-
 # 发送消息
 
 ## 功能说明
@@ -26,7 +21,7 @@ show_callback_route: false
 
 1. 调用 `EMMessage` 对应的消息创建方法，设置消息内容和目标会话 ID。
 2. 设置会话类型。单聊默认为 `EMMessage.ChatType.Chat`；群聊和聊天室需分别设置为 `GroupChat` 和 `ChatRoom`。
-3. 按业务需要设置扩展字段、已读回执、聊天室消息优先级或回调环境等可选属性。
+3. 按业务需要设置扩展字段、已读回执、聊天室消息优先级等可选属性。
 4. 调用 `EMMessage#setMessageStatusCallback` 监听发送结果和附件上传进度。
 5. 调用 `EMChatManager#sendMessage` 发送消息。
 
@@ -41,7 +36,6 @@ Android SDK 通过 `EMMessage` 的不同静态方法创建各类消息。不同�
 | 会话类型         | `EMMessage#setChatType`                                      | 群聊和聊天室必需 | 所有消息         | 单聊、群聊和聊天室分别设置为 `EMMessage.ChatType.Chat`、`GroupChat` 和 `ChatRoom`。默认值为 `Chat`。 |
 | 扩展字段         | `EMMessage#setAttribute`                                     | 可选             | 所有消息         | 添加业务自定义信息。支持字符串、布尔值、数值、JSON 对象和 JSON 数组等类型；扩展字段会计入消息大小限制。 |
 | 仅在线投递       | `EMMessage#deliverOnlineOnly`                                | 可选             | 所有消息单聊和群聊的各类消息         | 设置为 `true` 时，消息仅投递给在线用户；接收方离线时消息会被丢弃。该功能不适用于聊天室。适用于输入状态、瞬时控制信息等场景。|
-| 回调路由环境     | `EMMessage#setWebhookEnv`                                    | 可选             | 所有消息         | 设置 Webhook 回调环境标识，服务端根据该值匹配回调路由。      |
 | 聊天室消息优先级 | `EMMessage#setPriority`                                      | 可选             | 聊天室消息       | 设置聊天室消息的优先级，可选 `PriorityHigh`、`PriorityNormal` 和 `PriorityLow`，默认值为 `PriorityNormal`。 |
 | 定向接收成员     | `EMMessage#setReceiverList`                                  | 可选             | 群聊和聊天室消息 | 设置群聊或聊天室消息的指定接收成员列表。 |
 | 是否需要已读回执 | `EMMessage#setIsNeedReadReceipt`                             | 可选             | 单聊和群聊消息   | 标记该消息是否需要已读回执。接收方发送已读回执前，消息的该属性必须为 `true`；聊天室不支持消息已读回执。 |
@@ -116,7 +110,6 @@ EMClient.getInstance()
 | 目标翻译语言     | `List<String>`                        | `EMTextMessageBody#setTargetLanguages`    | 可选             | 文本消息             | 从文本消息中获取 `EMTextMessageBody` 后设置目标翻译语言代码。 |
 | 扩展字段         | 取决于字段值                          | `setAttribute`                            | 可选             | 业务扩展信息         | 用于携带业务附加信息。扩展字段会计入消息大小限制。           |
 | 仅在线投递       | `boolean`                             | `deliverOnlineOnly`                       | 可选             | 瞬时消息、状态通知   | 设置为 `true` 时，消息仅投递给在线用户。                     |
-| 回调路由环境     | `String`                              | `setWebhookEnv`                           | 可选             | 多环境回调路由       | 设置 Webhook 回调环境标识。                                  |
 | 定向接收成员     | `List<String>`                        | `setReceiverList`                         | 可选             | 群聊、聊天室定向消息 | 指定群聊或聊天室消息的接收成员。                             |
 | 是否需要已读回执 | `boolean`                             | `setIsNeedReadReceipt`                    | 可选             | 单聊、群聊           | 标记消息是否需要已读回执；聊天室不支持。                     |
 | 消息优先级       | `EMMessage.EMChatRoomMessagePriority` | `setPriority`                             | 可选             | 聊天室消息           | 设置聊天室消息优先级。                                       |
@@ -896,79 +889,6 @@ EMClient.getInstance().chatManager().sendMessage(message);
 #### 消息大小和存储限制
 
 各类消息的大小和存储限制，详见 [消息限制说明](/product/limitation.html#消息大小)。
-
-<HideSection :show="$frontmatter.show_callback_route">
-
-#### 发消息时设置回调路由
-
-回调路由允许你在同一个 App ID 下，将不同消息按回调环境维度分别投递到不同的回调地址。发送消息时，你可以在消息中携带回调环境字段（如 `dev`、`test`、`prod`），IM 服务器收到消息后，根据该字段匹配控制台中配置的 [回调路由规则](/document/server-side/callback_presending.html#回调规则)，并将当前消息回调至对应的 [发送前回调](/document/server-side/callback_presending.html) 或 [发送后回调](/document/server-side/callback_postsending.html) 地址。
-
-:::tip
-目前，该功能仅面向国内 1 区和国内 2 区开放。
-:::
-
-**适用场景**
-
-| 场景               | 说明                                                         |
-| :----------------- | :----------------------------------------------------------- |
-| 多环境隔离     | 同一 App ID 下区分开发、测试、生产环境，消息分别回调至各自的服务地址。 |
-| 灰度发布      | 部分消息回调至新链路验证，其余消息仍走旧链路。               |
-| 多业务线分流   | 不同业务模块的消息回调至各自的审核、风控或同步服务。         |
-| 降低发送前时延 | 避免消息先统一回调至一个入口，再由业务服务器二次转发。       |
-
-**适用范围**
-
-| 回调类型    | 生效范围       | 说明      |
-| :------------- | :------- | :---------------- |
-| [发送前回调](/document/server-side/callback_presending.html) | 仅对 **SDK 发送的消息** 生效（不支持群组/聊天室的定向消息）。 | 消息下发给目标用户前，你的服务器可判断是否拦截或修改消息内容。 |
-| [发送后回调](/document/server-side/callback_postsending.html) | 对 **SDK 和 REST API 发送的消息** 均生效。  | 消息成功发送后，通知你的服务器。   |
-
-**工作流程**
-
-1. 在控制台为发送前回调或发送后回调 [回调路由规则](/document/server-side/callback_presending.html#回调规则)。
-2. 客户端发送消息时，设置回调环境值。
-3. IM 服务器收到消息后，根据消息中的回调环境值匹配当前阶段的回调地址。
-4. 命中有效路由后，服务器将回调请求发送到对应地址。
-
-**示例代码**
-
-发消息时调用 `setWebhookEnv` 设置回调环境。
-
-回调环境参数 `webhookEnv` 的说明如下：
-
-| 参数 |类型 | 是否必需 | 说明 |
-| :--- | :--- |  :--- | :--- |
-| `webhookEnv` | String | 否 | 回调环境值。回调环境仅支持字母和数字，长度不超过 8 个字符。服务器根据该值匹配控制台中的回调地址。建议与控制台中配置的回调环境保持一致，例如 `dev`、`test`、`prod`。 |
-
-调用 `setWebhookEnv` 设置回调环境：
-
-```java
-// 创建消息
-EMMessage message = EMMessage.createTextSendMessage("hello", "toUser");
-
-// 设置回调环境 
-message.setWebhookEnv("test");
-
-// 发送消息
-EMClient.getInstance().chatManager().sendMessage(message);
-```
-
-调用 `getWebhookEnv` 读取当前消息设置的回调环境值：
-
-```java
-String webhookEnv = message.getWebhookEnv();
-```
-
-**消息中的回调环境字段命中规则**
-
-| 场景                                     | 路由结果                                                     |
-| :--------------------------------------- | :----------------------------------------------------------- |
-| 携带环境值且命中有效路由           | 按该环境值路由至对应的回调地址。                             |
-| 携带环境值但未命中有效路由           | **不触发回调**，控制台中的 `default` 兜底配置在此场景下 **不生效**。 |
-| 未携带环境值                         | 自动路由至 `default` 环境对应的回调地址。                    |
-| 同一消息需同时触发发送前与发送后回调 | 两个阶段必须使用 **相同的环境值**。例如，发送前配置 `test -> url1`，发送后配置 `test -> url2`，则消息中携带 `test` 即可同时生效于两阶段。 |
-
-</HideSection>
 
 ## 接口列表
 

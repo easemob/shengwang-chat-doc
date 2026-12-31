@@ -210,8 +210,6 @@ if (message.body.type == MessageType.VOICE) {
   final String localPath = body.localPath;
   // 获取语音文件下载状态，收到消息不代表本地文件已下载完成
   final DownloadStatus status = body.fileStatus;
-  // 获取服务端下发的语音转写文本，未提供时可能为 null
-  final String? text = body.text;
 }
 ```
 

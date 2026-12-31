@@ -220,7 +220,6 @@ SDK 补充会话展示信息和批量管理能力：
 
 #### 新增特性
 
-<!-- - 新增 [语音转文字功能](/value-added/stt/voice_to_text_harmonyos.html)。 -->
 - 新增 [群成员名片管理功能](/docs/v4/harmonyos/group_namecard.html)。
 - 新增 [用户信息自动管理功能](/docs/v4/harmonyos/userinfo_provider.html)。
   用户信息指用于业务展示的用户相关信息，包括 [用户属性](/docs/v4/harmonyos/userprofile.html)、[好友备注](/docs/v4/harmonyos/user_relationship.html#设置好友备注) 和 [群成员名片](/docs/v4/harmonyos/group_namecard.html)。

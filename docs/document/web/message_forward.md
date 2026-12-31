@@ -27,8 +27,7 @@
 
 - 通过 `onMessage` 事件收到的消息对象；
 - 当前页面已持有的消息列表项；
-- 调用 `getHistoryMessages` 获取到的历史消息；
-- 调用 `searchMessages` 获取到的服务端搜索结果。
+- 调用 `getHistoryMessages` 获取到的历史消息。
 
 单条消息可以转发至单聊、群聊、聊天室或消息话题。转发到消息话题时，需将 `conversationId` 设置为消息话题 ID，将 `conversationType` 设置为 `groupChat`，并设置 `isChatThread: true`。
 
@@ -53,7 +52,7 @@ import type {
   VoiceMessageBody,
 } from 'easemob-websdk';
 
-// 原始消息对象通常来自 onMessage、当前消息列表、getHistoryMessages 或 searchMessages。
+// 原始消息对象通常来自 onMessage、当前消息列表或 getHistoryMessages。
 const targetMessage: Message = sourceMessage;
 
 // 单聊传入对端用户 ID，群聊传入群组 ID，聊天室传入聊天室 ID。
@@ -74,7 +73,6 @@ async function buildForwardMessage(message: Message): Promise<Message> {
         content: body.content,
         targetLanguages: body.targetLanguages,
         ext: message.ext,
-        webhookEnv: message.webhookEnv,
         deliverOnlineOnly: message.deliverOnlineOnly,
         receiverList: message.receiverList,
         priority: message.priority,
@@ -98,7 +96,6 @@ async function buildForwardMessage(message: Message): Promise<Message> {
         isOriginalImage: body.isOriginalImage,
         fileLength: body.fileLength,
         ext: message.ext,
-        webhookEnv: message.webhookEnv,
         deliverOnlineOnly: message.deliverOnlineOnly,
         receiverList: message.receiverList,
         priority: message.priority,
@@ -118,7 +115,6 @@ async function buildForwardMessage(message: Message): Promise<Message> {
         duration: body.duration,
         fileLength: body.fileLength,
         ext: message.ext,
-        webhookEnv: message.webhookEnv,
         deliverOnlineOnly: message.deliverOnlineOnly,
         receiverList: message.receiverList,
         priority: message.priority,
@@ -141,7 +137,6 @@ async function buildForwardMessage(message: Message): Promise<Message> {
         height: body.height,
         fileLength: body.fileLength,
         ext: message.ext,
-        webhookEnv: message.webhookEnv,
         deliverOnlineOnly: message.deliverOnlineOnly,
         receiverList: message.receiverList,
         priority: message.priority,
@@ -161,7 +156,6 @@ async function buildForwardMessage(message: Message): Promise<Message> {
         fileSize: body.fileSize,
         fileLength: body.fileLength,
         ext: message.ext,
-        webhookEnv: message.webhookEnv,
         deliverOnlineOnly: message.deliverOnlineOnly,
         receiverList: message.receiverList,
         priority: message.priority,
@@ -180,7 +174,6 @@ async function buildForwardMessage(message: Message): Promise<Message> {
         address: body.address,
         buildingName: body.buildingName,
         ext: message.ext,
-        webhookEnv: message.webhookEnv,
         deliverOnlineOnly: message.deliverOnlineOnly,
         receiverList: message.receiverList,
         priority: message.priority,
@@ -196,7 +189,6 @@ async function buildForwardMessage(message: Message): Promise<Message> {
         isChatThread,
         action: body.action,
         ext: message.ext,
-        webhookEnv: message.webhookEnv,
         deliverOnlineOnly: message.deliverOnlineOnly,
         receiverList: message.receiverList,
         priority: message.priority,
@@ -213,7 +205,6 @@ async function buildForwardMessage(message: Message): Promise<Message> {
         event: body.event,
         params: body.params,
         ext: message.ext,
-        webhookEnv: message.webhookEnv,
         deliverOnlineOnly: message.deliverOnlineOnly,
         receiverList: message.receiverList,
         priority: message.priority,
@@ -237,7 +228,6 @@ async function buildForwardMessage(message: Message): Promise<Message> {
         summary: body.summary,
         messageList,
         ext: message.ext,
-        webhookEnv: message.webhookEnv,
         deliverOnlineOnly: message.deliverOnlineOnly,
         receiverList: message.receiverList,
         priority: message.priority,
@@ -272,7 +262,6 @@ await client.chatManager.sendMessage(newMessage);
 | API 名称 | 所属模块/类 | 说明 |
 | :--- | :--- | :--- |
 | [`getHistoryMessages`](message_retrieve.html) | `ChatManager` | 从服务器获取历史消息。转发单条消息时，可从返回结果中获取原始消息对象。 |
-| [`searchMessages`](message_retrieve.html) | `ChatManager` | 按关键词和过滤条件搜索历史消息。需要从搜索结果中选择原始消息时可使用该接口。 |
 | [`createTextMessage`](message_send.html#发送文本消息) | `ChatManager` | 创建转发后的文本消息。 |
 | [`createImageMessage`](message_send.html#发送图片消息) | `ChatManager` | 创建转发后的图片消息。 |
 | [`createVoiceMessage`](message_send.html#发送语音消息) | `ChatManager` | 创建转发后的语音消息。 |

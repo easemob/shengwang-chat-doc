@@ -3,7 +3,7 @@
 ## 功能说明
 
 - 检测要翻译的文本的源语言。
-- 该接口与 [翻译消息内容](/document/server-side/message_translation_text_rest.html) 接口的翻译共享翻译配额。
+- 该接口与 [翻译消息内容](/document/server-side/message_translation_text.html) 接口的翻译共享翻译配额。
 
 ## 功能开通
 

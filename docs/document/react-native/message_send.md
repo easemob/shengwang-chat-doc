@@ -21,7 +21,7 @@
 
 1. 调用 `ChatMessage` 对应的消息创建方法，设置消息内容和目标会话 ID。
 2. 设置会话类型。单聊默认为 `ChatMessageChatType.PeerChat`；群聊和聊天室需分别设置为 `GroupChat` 和 `ChatRoom`。SDK 可在创建消息时直接传入会话类型。
-3. 按业务需要设置扩展字段、已读回执、聊天室消息优先级或回调环境等可选属性。
+3. 按业务需要设置扩展字段、已读回执、聊天室消息优先级等可选属性。
 4. 创建 `ChatMessageStatusCallback`，监听发送结果和附件上传进度。
 5. 调用 `ChatManager#sendMessage` 发送消息，并传入状态回调。
 

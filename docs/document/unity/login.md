@@ -8,7 +8,7 @@
 
 即时通讯 IM 提供以下两种方式创建用户：
 
-- 调用 [RESTful API](/docs/sdk/server-side/account_register_authorized_single.html) 注册用户账号，注册后保存到你的服务器或返给客户端。
+- 调用 [RESTful API](/document/server-side/account_register_authorized_single.html) 注册用户账号，注册后保存到你的服务器或返给客户端。
 
 - 在[声网控制台](https://console.shengwang.cn/overview)按照如下步骤创建用户：
 

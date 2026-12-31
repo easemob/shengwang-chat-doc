@@ -1,11 +1,3 @@
----
-title: 产品动态
-show_mcp_server: false
-show_server_search: false
-show_callback_route: false
-show_server_callback_route: false
----
-
 # 产品动态
 
 ## 2026-11
@@ -150,9 +142,7 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| Web/小程序 SDK 5.1.1 开发版发布   | - 支持通过 App ID 进行 SDK 初始化。<br/> - 新增 `ChatClient` 统一入口，负责 [SDK 初始化](/document/web/initialization.html)、[登录登出](/document/web/login.html)、[连接生命周期](/document/web/connection.html)、事件分发和 Manager 注册。<br/> - 支持模块化 Manager 能力拆分。  <br/> - 支持类型化 [消息创建](/document/web/message_send.html) 接口。 <br/> - 支持消息扩展能力，包括 [消息撤回](/document/web/message_recall.html)、[消息编辑](/document/web/message_modify.html)、[消息置顶](/document/web/message_pin.html)、[引用消息](/document/web/message_quote.html)、[Reaction](/document/web/reaction.html)、[历史消息拉取](/document/web/message_retrieve.html)、[服务端消息搜索](/value-added/search/message_search_web.html)、[消息翻译](/value-added/translation/message_translation_web.html)、[合并消息解析](/document/web/message_receive.html#接收合并消息) 和 [流式消息接收](/document/web/message_stream_receive.html)。<br/> - 支持统一的 [消息已读回执](/document/web/message_receipt.html#单聊消息已读回执) 能力。<br/> - 支持 [会话列表本地缓存与自动同步](/document/web/conversation_list.html)。 <br/> - 完善会话管理：支持 [会话置顶](/document/web/conversation_pin.html)、[会话标记](/document/web/conversation_mark.html)、[会话删除](/document/web/conversation_delete.html) 和 [会话未读数清零](/document/web/conversation_unread.html) 能力。 <br/> - 支持 [用户属性订阅](/document/web/userprofile.html#订阅非好友用户的属性变更) 和 [用户信息自动管理](/document/web/userinfo_provider.html) <br/> - 多场景能力统一：支持 [群组](/document/web/group_manage.html)、[聊天室](/document/web/room_manage.html)、[消息话题](/document/web/thread.html)、[在线状态](/document/web/presence.html) 和 [推送通知](/document/web/push/push_overview.html) 相关能力。<br/> - 支持跨平台运行时适配层：可在 Web、微信小程序、uni-app、React Native 和 Electron 等环境中适配请求、上传、WebSocket 和本地存储等基础能力。<br/> - 移除密码 [登录](/document/web/login.html) 。| 2026-9-10    | - [Web/小程序 SDK 5.1.0 更新日志](/document/web/releasenote.html#v5-1-1-dev-2026-9-10)   |
-
-<HideSection :show="$frontmatter.show_server_search">
+| Web/小程序 SDK 5.1.1 开发版发布   | - 支持通过 App ID 进行 SDK 初始化。<br/> - 新增 `ChatClient` 统一入口，负责 [SDK 初始化](/document/web/initialization.html)、[登录登出](/document/web/login.html)、[连接生命周期](/document/web/connection.html)、事件分发和 Manager 注册。<br/> - 支持模块化 Manager 能力拆分。  <br/> - 支持类型化 [消息创建](/document/web/message_send.html) 接口。 <br/> - 支持消息扩展能力，包括 [消息撤回](/document/web/message_recall.html)、[消息编辑](/document/web/message_modify.html)、[消息置顶](/document/web/message_pin.html)、[引用消息](/document/web/message_quote.html)、[Reaction](/document/web/reaction.html)、[历史消息拉取](/document/web/message_retrieve.html)、[消息翻译](/value-added/translation/message_translation_web.html)、[合并消息解析](/document/web/message_receive.html#接收合并消息) 和 [流式消息接收](/document/web/message_stream_receive.html)。<br/> - 支持统一的 [消息已读回执](/document/web/message_receipt.html#单聊消息已读回执) 能力。<br/> - 支持 [会话列表本地缓存与自动同步](/document/web/conversation_list.html)。 <br/> - 完善会话管理：支持 [会话置顶](/document/web/conversation_pin.html)、[会话标记](/document/web/conversation_mark.html)、[会话删除](/document/web/conversation_delete.html) 和 [会话未读数清零](/document/web/conversation_unread.html) 能力。 <br/> - 支持 [用户属性订阅](/document/web/userprofile.html#订阅非好友用户的属性变更) 和 [用户信息自动管理](/document/web/userinfo_provider.html) <br/> - 多场景能力统一：支持 [群组](/document/web/group_manage.html)、[聊天室](/document/web/room_manage.html)、[消息话题](/document/web/thread.html)、[在线状态](/document/web/presence.html) 和 [推送通知](/document/web/push/push_overview.html) 相关能力。<br/> - 支持跨平台运行时适配层：可在 Web、微信小程序、uni-app、React Native 和 Electron 等环境中适配请求、上传、WebSocket 和本地存储等基础能力。<br/> - 移除密码 [登录](/document/web/login.html) 。| 2026-9-10    | - [Web/小程序 SDK 5.1.0 更新日志](/document/web/releasenote.html#v5-1-1-dev-2026-9-10)   |
 
 #### HarmonyOS v1.14.0/Flutter v4.22.0/React Native v1.18.0 SDK 发版
 
@@ -162,57 +152,19 @@ show_server_callback_route: false
 
 ## 2026-07
 
-:::tip
-目前，服务端消息搜索仅面向中国区开放。
-:::
-
 #### IM Android/iOS SDK v4.24.0 发版
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| Android/iOS SDK 4.24.0 开发版发布   | - Android 和 iOS SDK [支持服务端消息搜索](/value-added/search/message_search_android.html)。<br/> - Android 可通过异步方法 [更新群扩展字段](/docs/v4/android/group_attributes.html#更新群扩展字段)。<br/> - Android 可通过异步方法 [获取服务器端推送配置](/docs/v4/android/push/push_display_attribute.html#获取推送通知的显示属性)。   | 2026-7-10     | - [Android SDK 4.24.0 更新日志](/docs/v4/android/releasenote.html#v4-24-0-dev-2026-7-10-开发版) <br/> - [iOS SDK 4.24.0 更新日志](/docs/v4/ios/releasenote.html#v4-24-0-dev-2026-7-10-开发版)  |
-
-
-#### Web/小程序 SDK v4.24.1 发版
-
-| 动态名称   | 动态描述 | 发布时间       | 相关文档          |
-| :----- | :------- | :---------------- | :---------------- |
-| Web/小程序 SDK v4.24.1 开发版发布   | [支持服务端消息搜索](/value-added/search/message_search_web.html)。   | 2026-7-10     | - [Web SDK 4.24.1 更新日志](/docs/v4/web/releasenote.html#v4-24-1-dev-2026-7-10-开发版) <br/> - [小程序 SDK 4.24.1 更新日志](/docs/v4/applet/releasenote.html#v4-24-0-dev-2026-7-10-开发版)  |
-
-#### 服务端支持消息搜索
-
-服务端支持根据关键词搜索历史消息。详见 [消息搜索文档](/value-added/search/message_search_rest.html)。
-
-消息搜索为增值服务，要使用该功能，需要在声网控制台开通，详见 [开通说明](/product/console/purchase_value_added.html#消息搜索)。开通后，系统会为你的应用创建搜索索引资源并开始同步消息数据。
-
-目前，仅中国区集群支持该功能。
-
-**关于扩展字段搜索**： 开通消息搜索服务后，消息扩展字段（`ext`）搜索默认不开启。如需使用该功能，可在开通时一并说明，或后续联系商务单独开通。
-
-</HideSection>
+| Android/iOS SDK 4.24.0 开发版发布   | - Android 可通过异步方法 [更新群扩展字段](/docs/v4/android/group_attributes.html#更新群扩展字段)。<br/> - Android 可通过异步方法 [获取服务器端推送配置](/docs/v4/android/push/push_display_attribute.html#获取推送通知的显示属性)。   | 2026-7-10     | - [Android SDK 4.24.0 更新日志](/docs/v4/android/releasenote.html#v4-24-0-dev-2026-7-10-开发版) <br/> - [iOS SDK 4.24.0 更新日志](/docs/v4/ios/releasenote.html#v4-24-0-dev-2026-7-10-开发版)  |
 
 ## 2026-06
-
-<HideSection :show="$frontmatter.show_callback_route">
-
-:::tip
-目前，[发消息时设置回调路由功能](/document/android/message_send.html#发消息时设置回调路由) 仅面向中国区开放。
-:::
 
 #### HarmonyOS SDK v1.13.0 发版
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| HarmonyOS SDK 1.13.0 开发版发布   | - [支持用户信息自动管理](/v4/harmonyos/userinfo_provider.html)。<br/> - [群成员名片](/v4/harmonyos/group_namecard.html)。<br/> - [支持语言转文字](/value-added/stt/voice_to_text_harmonyos.html)。   | 2026-6-24     | [HarmonyOS SDK 1.13.0 更新日志](/document/harmonyos/releasenote.html#v1-13-0-dev-2026-6-24-开发版)   |
-
-#### Android/iOS/Web/小程序 SDK v4.23.0 发版
-
-| 动态名称   | 动态描述 | 发布时间       | 相关文档          |
-| :----- | :------- | :---------------- | :---------------- |
-| Android/iOS SDK 4.23.0 开发版发布   | - 支持 [为消息配置回调路由标识，使消息可按指定路由触发发送前回调和发送后回调](/docs/v4/android/message_send.html#发消息时设置回调路由)。<br/> - 新增 [登录失败相关的连接超时错误码](/docs/v4/android/error.html)。 | 2026-6-18     | - [Android SDK 4.23.0 更新日志](/docs/v4/android/releasenote.html#v4-23-0-dev-2026-6-10-开发版) <br/> - [iOS SDK 4.23.0 更新日志](/docs/v4/ios/releasenote.html#v4-23-0-dev-2026-6-10-开发版) <br/>       |
-| Web/小程序 SDK 4.23.0 开发版发布   | 支持 [为消息配置回调路由标识，使消息可按指定路由触发发送前回调和发送后回调](/docs/v4/android/message_send.html#发消息时设置回调路由)。  | 2026-6-18    | - [Web SDK 4.23.0 更新日志](/docs/v4/web/releasenote.html#v4-23-0-dev-2026-6-10-开发版)<br/> - [小程序 SDK 4.23.0 更新日志](/docs/v4/applet/releasenote.html#v4-23-0-dev-2026-6-10-开发版) |
-
-</HideSection>
+| HarmonyOS SDK 1.13.0 开发版发布   | - [支持用户信息自动管理](/v4/harmonyos/userinfo_provider.html)。<br/> - [群成员名片](/v4/harmonyos/group_namecard.html)。   | 2026-6-24     | [HarmonyOS SDK 1.13.0 更新日志](/document/harmonyos/releasenote.html#v1-13-0-dev-2026-6-24-开发版)   |
 
 #### 客户端 SDK v4.22.0 发版
 
@@ -221,49 +173,15 @@ show_server_callback_route: false
 | Android/iOS SDK 4.22.0 开发版发布   | - 图片消息分层资源管理，[发送方发消息时可选择上传原图或大图](/docs/v4/android/message_send.html#发送图片消息)，[接收方可下载原图、大图和缩略图](/docs/v4/android/message_send.html#发送图片消息)。<br/> - [支持登录成功后自动同步好友列表及好友信息](/docs/v4/android/user_relationship.html#开启自动同步) <br/> - 支持 [订阅非好友用户的属性变更功能](/docs/v4/android/userprofile.html#订阅非好友用户的属性变更)。<br/> - 新增同步数据 WebSocket 服务地址和端口配置接口。 | 2026-6-17     | - [Android SDK 4.22.0 更新日志](/docs/v4/android/releasenote.html#v4-22-0-dev-2026-6-5-开发版) <br/> - [iOS SDK 4.22.0 更新日志](/docs/v4/ios/releasenote.html#v4-22-0-dev-2026-6-5-开发版) <br/>       |
 | Web/小程序 SDK 4.22.0 开发版发布   | 图片消息分层资源管理，[发送方发消息时可选择上传原图或大图](/docs/v4/web/message_send.html#发送图片消息)，[接收方可下载原图、大图和缩略图](/docs/v4/web/message_send.html#发送图片消息)。  | 2026-6-17     | - [Web SDK 4.22.0 更新日志](/docs/v4/web/releasenote.html#v4-22-0-dev-2026-6-5-开发版)<br/> - [小程序 SDK 4.22.0 更新日志](/docs/v4/applet/releasenote.html#v4-22-0-dev-2026-6-5-开发版) |
 
-<HideSection :show="$frontmatter.show_server_callback_route">
-
-#### 服务端支持发消息时设置回调路由
-
-服务端支持在单聊、群组聊天和聊天室中发消息时设置回调路由，使消息可按指定路由触发 [发送后回调](/document/server-side/callback_postsending.html)。
-
-调用发送消息接口时，只需在发消息时在请求体中传入 `env` 参数。单聊、群聊和聊天室的接口均支持该字段，使用方式完全一致，详见 [发送单聊消息时设置回调路由](/document/server-side/message_single.html#发消息时设置回调路由)。
-
-</HideSection>
-
 ## 2026-04
 
-#### 客户端 SDK v4.21.0 发版
+#### React Native SDK v1.15.0 发版
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| Android/iOS/Web/小程序 SDK 4.21.0 开发版发布   | [支持语言转文字](/value-added/stt/voice_to_text_android.html)。  | 2026-4-28     | - [Android SDK 4.21.0 更新日志](/docs/v4/android/releasenote.html#v4-21-0-dev-2026-4-28-开发版) <br/> - [iOS SDK 4.21.0 更新日志](/docs/v4/ios/releasenote.html#v4-21-0-dev-2026-4-28-开发版) <br/> - [Web SDK 4.21.0 更新日志](/docs/document/web/releasenote.html#v4-21-0-2026-4-28)<br/> - [小程序 SDK 4.21.0 更新日志](/docs/v4/applet/releasenote.html#v4-21-0-2026-4-28)      |
 | React Native SDK 1.15.0 开发版发布   | [支持接收服务端发送的流式消息](/v4/harmonyos/message_stream_receive.html)。  | 2026-4-22     | [React Native 1.15.0 更新日志](/document/react-native/releasenote.html#v1-15-0-2026-04-22)  |
 
 ## 2026-03
-
-<HideSection :show="$frontmatter.show_mcp_server">
-
-#### 环信 MCP Server
-
-环信 MCP Server 基于 MCP（Model Context Protocol）实现，为支持 MCP 的 AI 编程工具提供即时通讯 IM 相关文档查询和源码检索能力，可用于以下场景：
-
-- 查询 SDK、单群聊 UIKit、CallKit、聊天室 UIKit 文档。
-- 检索 Demo 或示例工程源码。
-- 辅助集成、功能开发和问题排查。
-
-环信 MCP Server 支持以下平台 SDK、单群聊 UIKit、CallKit、聊天室 UIKit 的文档查询与源码检索能力：
-
-| 平台         | SDK  | 单群聊 UIKit | CallKit | 聊天室 UIKit | Demo 源码 |
-| :----------- | :--- | :---- | :------ | :------------ | :-------- |
-| iOS          | ✓    | ✓     | ✓       | ✓             | ✓         |
-| Android      | ✓    | ✓     | ✓       | ✓             | ✓         |
-| Web          | ✓    | ✓     | ✓       | ✓             | ✓         |
-| HarmonyOS    | ✓    | ✓     | ✗       | ✗             | ✗         |
-| Flutter      | ✓    | ✓     | ✗       | ✓             | ✓         |
-| React Native | ✓    | ✓     | ✗       | ✓             | ✓         |
-
-</HideSection>
 
 #### SDK 发版
 
@@ -314,10 +232,6 @@ show_server_callback_route: false
 | :----- | :------- | :---------------- | :---------------- |
 | Web UIKit 2.4.0 发版   | `ConversationList` 组件增加 `includeEmptyConversations` 参数控制是否拉取 [空会话](/docs/v4/web/conversation_overview.html#空会话)。 | 2026-1-9      | [Web 单群聊 UIKit 2.4.0 更新日志](/uikit/chatuikit/v2/web/releasenote.html)          |
 
-| 动态名称   | 动态描述 | 发布时间       | 相关文档          |
-| :----- | :------- | :---------------- | :---------------- |
-| Web 聊天室 UIKit 2.4.0 发版   | - `Chatroom` 组件增加 `customMessageRenderers` 参数用于自定义消息的界面展示。<br/> - `Provider` 组件增加 `initConfig.countMemberJoinToUnread` 参数，表示聊天室人员加入的消息是否计未读数。 | 2026-1-9       | [Web 聊天室 UIKit 2.4.0 更新日志](/uikit/chatroomuikit/web/roomuikit_releasenote.html#v2-4-0)          |
-
 #### CallKit 发版
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
@@ -330,7 +244,6 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| 新增主动文本审核 RESTful API   | 调用文本审核 API，业务服务器传入需审核的文本内容，IM 服务器进行审核，返回审核结果。 | 2025-12-12  | [主动文本审核](/document/server-side/moderation_text_active.html)         |
 | - 基于自定义群组 ID 创建群组<br/> - 基于自定义聊天室 ID 创建聊天室  | 调用创建群组或聊天室的 RESTful API 时，你可以传入自定义的群组 ID 或聊天室 ID 创建群组或聊天室。若你不传入自定义群组 ID 或聊天室 ID，即时通讯 IM 创建时会自动生成。 | 2025-12-12       | [创建群组](/document/server-side/group_create.html#请求-body-参数) 或 [创建聊天室](/document/server-side/chatroom_create.html#请求-body-参数)          |
 
 #### SDK 发版
@@ -348,10 +261,6 @@ show_server_callback_route: false
 | Web 单群聊 UIKit 2.3.1 发版   | - 支持监听用户获取会话列表事件 `getConversationlist`。<br/> - 优化图片放大查看效果。<br/> -  使用 `customRenderers` 代替原来的 `renderMessage` 来自定义消息的界面展示。<br/> - 优化移动设备上消息操作菜单的显示。 | 2025-12-4      | [Web 单群聊 UIKit 2.2.0 更新日志](/uikit/chatuikit/v2/web/releasenote.html#v2-0-0)          |
 | Flutter 单群聊 UIKit 2.3.0-dev.1 发版   | 合并聊天室 UIKit 并完整本地化。 | 2025-12-20      | [Flutter 单群聊 UIKit 2.3.0-dev.1 更新日志](/uikit/chatuikit/v2/flutter/releasenote.html) |
 | Flutter UIKit 2.2.0 发版   | - 升级第三方库。<br/> - 修改撤回消息回调。<br/> - 修改群默认头像设置。 | 2025-12-20      | [Flutter 单群聊 UIKit 2.3.0-dev.1 更新日志](/uikit/chatuikit/v2/flutter/releasenote.html) |
-
-| 动态名称   | 动态描述 | 发布时间       | 相关文档          |
-| :----- | :------- | :---------------- | :---------------- |
-| Web 聊天室 UIKit 2.3.1 发版   | `ChatroomMessage` 组件支持自定义消息操作菜单。 | 2025-12-4       | [Web 聊天室 UIKit 2.3.1 更新日志](/uikit/chatroomuikit/web/roomuikit_releasenote.html#v2-3-1)          |
 
 #### CallKit 发版
 
@@ -442,7 +351,7 @@ show_server_callback_route: false
 
 | 动态名称   | 动态描述 | 发布时间       | 相关文档          |
 | :----- | :------- | :---------------- | :---------------- |
-| React Native SDK 1.11.3 发版 | [支持用户查看自己是否在聊天室禁言列表上](room_members.html#查看当前用户是否在聊天室禁言列表)。 | 2025-7-15 | [React Native SDK 1.11.3 更新日志](/document/react-native/releasenote.html#v1-11-3-2025-7-15)|
+| React Native SDK 1.11.3 发版 | [支持用户查看自己是否在聊天室禁言列表上](/v4/react-native/room_members.html#查看当前用户是否在聊天室禁言列表)。 | 2025-7-15 | [React Native SDK 1.11.3 更新日志](/document/react-native/releasenote.html#v1-11-3-2025-7-15)|
 
 #### UIKit 发版
 

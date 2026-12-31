@@ -39,7 +39,7 @@
 
 你可以通过以下两种方式设置离线推送模板：
 
-- [调用 REST API 配置](/document/server-side/push_template_overview)。
+- [调用 REST API 配置](/document/server-side/push_template_overview.html)。
 - 在 [声网控制台](https://console.shengwang.cn/overview) 设置推送模板。
 
 推送模板相关的数据结构，详见[推送扩展字段](/document/server-side/push_extension.html)。下面为在声网控制台设置离线推送模板。

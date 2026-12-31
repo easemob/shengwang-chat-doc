@@ -317,7 +317,7 @@ return builder.buildAppToken(appid, appcert, expirePeriod);
 
 本节以 Web 客户端为例，介绍如何使用用户权限 Token 在客户端进行鉴权。
 
-请联系商务开通自动注册即时通讯 IM 用户的功能，这样可以使用 chatUserId 生成用户权限 Token 后，在登录即时通讯 IM 时，如果 chatUserId 未注册，那么 IM 服务会自动使用 chatUserId 进行注册 IM 用户并登录。chatUserId 请符合 [IM 用户名的规范](account_system.html#注册单个用户)。
+请联系商务开通自动注册即时通讯 IM 用户的功能，这样可以使用 chatUserId 生成用户权限 Token 后，在登录即时通讯 IM 时，如果 chatUserId 未注册，那么 IM 服务会自动使用 chatUserId 进行注册 IM 用户并登录。chatUserId 请符合 [IM 用户名的规范](account_register_authorized_single.html#请求-body-参数)。
 
 在 App Server 中生成用户权限 Token 的核心代码：
 
