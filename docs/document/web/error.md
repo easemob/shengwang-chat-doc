@@ -87,16 +87,12 @@ try {
 | 403 | `FILE_DOWNLOAD_FAILED` | 文件下载失败，可能是网络异常、鉴权失败或下载地址无效。 | 检查网络、登录态和下载地址后重试。 |
 | 405 | `FILE_TOO_LARGE` / `UPLOAD_SIZE_EXCEEDED` | 文件大小超过限制。 | 压缩文件或更换更小的文件后重试。 |
 | 406 | `FILE_CONTENT_IMPROPER` | 文件内容不合规。 | 更换合规文件内容后重试。 |
-| 407 | `ATTACHMENT_EXPIRED` / `VOICE_TO_TEXT_FILE_INVALID` | 附件已过期，或语音转文字输入文件无效。 | 重新上传附件，或更换有效的语音文件。 |
-| 408 | `VOICE_TO_TEXT_FILE_DURATION_TOO_LONG` | 语音时长超过语音转文字服务限制。 | 缩短语音时长后重试。 |
-| 409 | `VOICE_TO_TEXT_FAILED` | 语音转文字失败，可能是服务异常或语音文件质量不满足识别要求。 | 稍后重试，或检查语音文件质量。 |
-| 410 | `VOICE_TO_TEXT_FILE_NOT_FOUND` | 语音转文字所需文件不存在。 | 确认语音文件已上传成功且仍可访问。 |
-| 411 | `VOICE_TO_TEXT_FILE_TOO_LARGE` | 语音转文字文件过大。 | 压缩或更换更小的语音文件。 |
+| 407 | `ATTACHMENT_EXPIRED` | 附件已过期。 | 重新上传附件。 |
 | 500 | `MESSAGE_ENCODE_FAILED` / `MESSAGE_DECODE_FAILED` / `STREAM_CHUNK_INVALID` / `STREAM_TIMEOUT_BY_SERVER` / `STREAM_STATE_CONFLICT` / `COMBINE_ENCODE_FAILED` / `COMBINE_PARSE_FAILED` | 消息编解码失败、流式消息分片异常、流式状态冲突，或合并消息构建/解析失败。 | 检查消息体结构、扩展字段、附件信息和合并消息内容是否合法。 |
 | 501 | `MESSAGE_INCLUDE_ILLEGAL_CONTENT` | 消息包含非法或敏感内容，被内容过滤识别为不合规。 | 修改消息内容后重试。 |
 | 502 | `MESSAGE_SEND_TRAFFIC_LIMIT` | 消息发送流量或频率受限。 | 降低发送频率；如限制由服务端策略配置引起，可联系商务或管理员调整。 |
 | 504 | `MESSAGE_RECALL_TIME_LIMIT` | 撤回消息时超出限定时间。 | 提示用户已超过可撤回时间；如需调整撤回时长，可在声网控制台配置消息撤回时间。 |
-| 505 | `SERVICE_NOT_ENABLED` | 相关服务未开通，例如消息撤回、消息漫游、消息搜索、群聊消息已读回执、Reaction、翻译或语音转文字等能力未开通。 | 根据 `error.message` 确认具体能力，在 [声网控制台](https://console.shengwang.cn/overview) 开通对应服务后重试。 |
+| 505 | `SERVICE_NOT_ENABLED` | 相关服务未开通，例如消息撤回、消息漫游、群聊消息已读回执、Reaction 或翻译等能力未开通。 | 根据 `error.message` 确认具体能力，在 [声网控制台](https://console.shengwang.cn/overview) 开通对应服务后重试。 |
 | 506 | `MESSAGE_EXPIRED` | 消息已过期，例如超过群聊消息已读回执有效期，或服务端不再记录该消息的相关状态。 | 确认消息是否仍在有效期内；如已过期，不再查询或发送该消息相关回执。 |
 | 507 | `MESSAGE_ILLEGAL_WHITELIST` | 当前用户不在允许发送消息的白名单中，常见于群组或聊天室开启全员禁言后，非白名单用户继续发送消息。 | 检查群组或聊天室白名单/禁言配置，必要时将用户加入白名单或解除禁言。 |
 | 509 | `MESSAGE_CURRENT_LIMITING` | 当前用户发送消息过于频繁，被限流。 | 降低发送频率后重试。 |

@@ -1,9 +1,3 @@
----
-title: Android IM SDK 更新日志
-show_search_search: false
-show_callback_route: false
----
-
 # Android IM SDK 更新日志
 
 ## v5.2.1 Dev 2026-11-5
@@ -326,12 +320,6 @@ SDK 补充会话展示信息、批量删除会话和群成员读取等能力：
 
 #### 新增功能
 
-<HideSection :show="$frontmatter.show_server_search">
-
-- 支持 [服务端消息搜索](/value-added/search/message_search_android.html)，可根据关键词组合、会话 ID、消息类型、时间范围及消息内容或扩展属性进行筛选。该功能需联系商务经理开通后方可使用。
-  消息搜索默认不支持扩展字段 `ext`，如需支持该字段搜索，请联系商务经理。
-</HideSection>
-
 - 新增异步接口，用于 [更新群组扩展字段](/docs/v4/android/group_attributes.html#更新群扩展字段)。
 - 新增异步接口，用于 [获取服务器端推送配置](/docs/v4/android/push/push_display_attribute.html#获取推送通知的显示属性)。
 
@@ -349,14 +337,6 @@ SDK 补充会话展示信息、批量删除会话和群成员读取等能力：
 - 修复部分场景下语音文件发送失败的问题。
 
 ## v4.23.0 Dev 2026-6-10（开发版）
-
-<HideSection :show="$frontmatter.show_callback_route">
-
-####  新增功能
-
-支持 [为消息配置回调路由标识，使消息可按指定路由触发发送前回调和发送后回调](/docs/v4/android/message_send.html#发消息时设置回调路由)。目前，该功能仅面向国内 1 区和国内 2 区开放。
-
-</HideSection>
 
 #### 优化
 
@@ -405,10 +385,6 @@ SDK 补充会话展示信息、批量删除会话和群成员读取等能力：
 - 部分场景下会话列表排序时产生的崩溃。
 
 ## v4.21.0 Dev 2026-4-28（开发版）
-
-#### 新增特性
-
-<!-- 新增 [语音转文字功能](/value-added/stt/voice_to_text_android.html)。 -->
 
 #### 优化
 

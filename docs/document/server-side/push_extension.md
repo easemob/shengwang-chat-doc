@@ -150,7 +150,7 @@ curl -X POST 'https://{host}/app-id/{app_id}/messages/users' \
 - 这是通知代表的数量，不是角标累加值。FCM 在收到 `0` 或未收到该字段时使用系统默认行为；如需清除通知和角标，应在客户端结合设备系统管理通知。
 - 设备需允许通知和角标显示，通知渠道及桌面也需支持角标。实际显示数字、圆点或不显示取决于设备系统及桌面，发送消息成功不保证角标已展示。
 
-Android SDK 的写法见 [V5 设置 FCM 角标](/docs/document/android/push/push_fcm.html#设置角标) 和 [V4 设置 FCM 角标](/docs/v4/android/push/push_fcm.html#设置角标)。即时推送使用 `pushMessage.fcmV1.androidConfig.androidNotification.notificationCount`，与本文 IM 消息的扩展字段不同。FCM 原生字段语义见 [Firebase 官方说明](https://firebase.google.com/docs/reference/admin/node/firebase-admin.messaging.androidnotification#androidnotificationnotificationcount)。
+Android SDK 的写法见 [V5 设置 FCM 角标](/docs/document/android/push/push_fcm.html#设置角标) 和 [V4 设置 FCM 角标](/docs/v4/android/push/push_fcm.html#设置角标)。FCM 原生字段语义见 [Firebase 官方说明](https://firebase.google.com/docs/reference/admin/node/firebase-admin.messaging.androidnotification#androidnotificationnotificationcount)。
 
 ## 设置 vivo 离线推送角标
 
@@ -166,7 +166,7 @@ Android SDK 的写法见 [V5 设置 FCM 角标](/docs/document/android/push/push
 
 - **自动加1** 只控制通知到达后角标数字增加 1，不用于指定任意角标数字，例如直接设置为 `5`，也不用于清零。
 - **不变** 对应 `addBadge: false`，该条通知不改变角标数字，不表示清零。历史证书默认保持原有行为。
-- 上述证书选项仅用于 IM 离线推送。使用即时推送服务时，需在请求中单独设置 `pushMessage.vivo.addBadge`，不能用 IM 消息扩展代替。
+- 上述证书选项仅用于 IM 离线推送。
 
 ## 示例
 

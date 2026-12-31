@@ -1,7 +1,3 @@
----
-show_callback_route: false
----
-
 # 发送消息
 
 ## 功能说明
@@ -25,7 +21,7 @@ show_callback_route: false
 
 1. 创建对应的 `EMMessageBody` 子类实例，并通过 `EMChatMessage` 的初始化方法设置消息体、目标会话 ID 和扩展字段。
 2. 设置消息的 `chatType`。单聊默认为 `EMChatTypeChat`；群聊和聊天室需分别设置为 `EMChatTypeGroupChat` 和 `EMChatTypeChatRoom`。
-3. 按业务需要设置已读回执、聊天室消息优先级或回调环境等可选属性。
+3. 按业务需要设置已读回执、聊天室消息优先级等可选属性。
 4. 调用 `IEMChatManager#sendMessage:progress:completion:` 发送消息。
 5. 通过 `progress` 回调监听附件上传进度，并通过 `completion` 回调获取消息发送结果。
 
@@ -40,7 +36,6 @@ iOS SDK 通过不同的 `EMMessageBody` 子类创建各类消息体，再使用�
 | 会话类型 | `EMChatType` | `chatType` | 群聊和聊天室必需 | 所有消息 | 单聊、群聊和聊天室分别设置为 `EMChatTypeChat`、`EMChatTypeGroupChat` 和 `EMChatTypeChatRoom`。 |
 | 扩展字段 | `NSDictionary *` | `ext` | 可选 | 所有消息 | 携带业务自定义信息；扩展字段会计入消息大小限制。 |
 | 仅在线投递 | `BOOL` | `deliverOnlineOnly` | 可选 | 所有消息 | 设置为 `YES` 时仅投递给在线用户，不进行离线存储。 |
-| 回调路由环境 | `NSString *` | `webhookEnv` | 可选 | 所有消息 | 设置 Webhook 回调环境标识，服务端据此匹配回调路由。 |
 | 聊天室消息优先级 | `EMChatRoomMessagePriority` | `priority` | 可选 | 聊天室消息 | 设置为 `EMChatRoomMessagePriorityHigh`、`EMChatRoomMessagePriorityNormal` 或 `EMChatRoomMessagePriorityLow`。 |
 | 定向接收成员 | `NSArray<NSString *> *` | `receiverList` | 可选 | 群聊和聊天室消息 | 设置指定接收成员列表；是否可用受服务端功能限制。 |
 | 是否需要已读回执 | `BOOL` | `isNeedReadReceipt` | 可选 | 单聊和群聊消息 | 标记消息需要已读回执；聊天室不支持。 |
@@ -112,7 +107,6 @@ EMClient.shared().chatManager?.send(
 | 目标翻译语言     | `[String]`                  | `EMTextMessageBody#targetLanguages`                          | 可选             | 文本消息             | 设置自动翻译的目标语言代码列表。                             |
 | 扩展字段         | `[String: Any]`             | 初始化方法的 `ext` 参数或 `EMChatMessage#ext`                | 可选             | 业务扩展信息         | 用于携带业务附加信息。扩展字段会计入消息大小限制。           |
 | 仅在线投递       | `Bool`                      | `deliverOnlineOnly`                                          | 可选             | 瞬时消息、状态通知   | 设置为 `true` 时，消息仅投递给在线用户。                     |
-| 回调路由环境     | `String`                    | `webhookEnv`                                                 | 可选             | 多环境回调路由       | 设置 Webhook 回调环境标识。                                  |
 | 定向接收成员     | `[String]`                  | `receiverList`                                               | 可选             | 群聊、聊天室定向消息 | 指定群聊或聊天室消息的接收成员。                             |
 | 是否需要已读回执 | `Bool`                      | `isNeedReadReceipt`                                          | 可选             | 单聊、群聊           | 标记消息是否需要已读回执；聊天室不支持。                     |
 | 消息优先级       | `EMChatRoomMessagePriority` | `priority`                                                   | 可选             | 聊天室消息           | 设置聊天室消息优先级。                                       |
@@ -1259,95 +1253,6 @@ NSDictionary<NSString *, NSString *> *
 
 具体限制详见 [消息限制说明](/product/limitation.html#消息大小)。
 
-<HideSection :show="$frontmatter.show_callback_route">
-
-#### 发消息时设置回调路由
-
-回调路由允许你在同一个 App ID 下，根据消息携带的回调环境标识，将不同消息分别回调至不同的服务地址。
-
-发送消息时，可以通过 `EMChatMessage#webhookEnv` 设置回调环境，例如 `dev`、`test` 或 `prod`。IM 服务器收到消息后，会根据该环境标识匹配控制台中配置的回调路由，并将当前消息回调至对应的 [发送前回调](/document/server-side/callback_presending.html) 或 [发送后回调](/document/server-side/callback_postsending.html) 地址。
-
-:::tip 
-目前，该功能仅面向国内 1 区和国内 2 区开放。
-:::
-
-**适用场景**
-
-| 场景           | 说明                                                         |
-| -------------- | ------------------------------------------------------------ |
-| 多环境隔离     | 在同一 App ID 下区分开发、测试和生产环境，将消息分别回调至对应的服务地址。 |
-| 灰度发布       | 将部分消息回调至新链路进行验证，其余消息仍使用原有链路。     |
-| 多业务线分流   | 将不同业务模块的消息回调至对应的审核、风控或同步服务。       |
-| 降低发送前时延 | 避免消息先统一回调至一个入口，再由业务服务器进行二次转发。   |
-
-**适用范围**
-
-| 回调类型                                                     | 生效范围                                            | 说明                                                         |
-| ------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------ |
-| [发送前回调](/document/server-side/callback_presending.html) | 仅对 SDK 发送的消息生效，不支持群组和聊天室定向消息 | 消息下发给目标用户前，业务服务器可以判断是否拦截或修改消息内容。 |
-| [发送后回调](/document/server-side/callback_postsending.html) | 对 SDK 和 REST API 发送的消息均生效                 | 消息成功发送后，通知业务服务器。                             |
-
-**工作流程**
-
-1. 在控制台为发送前回调或发送后回调[回调路由规则](/document/server-side/callback_presending.html#回调规则)。
-2. 客户端发送消息时，通过 `webhookEnv` 设置回调环境标识。
-3. IM 服务器根据回调环境标识匹配当前回调阶段的服务地址。
-4. 命中有效路由后，服务器将回调请求发送至对应地址。
-
-#### 参数说明
-
-| 参数         | 类型     | 是否必需 | 说明                                                         |
-| ------------ | -------- | -------- | ------------------------------------------------------------ |
-| `webhookEnv` | `String` | 否       | 回调环境标识。仅支持字母和数字，长度不超过 8 个字符。建议与控制台配置保持一致，例如 `dev`、`test` 或 `prod`。不设置或设置为 `nil` 时，使用默认回调路由。 |
-
-**示例代码**
-
-```swift
-func sendTextMessage(
-    to userId: String,
-    text: String,
-    webhookEnv: String?
-) {
-    // 创建文本消息体。
-    let body = EMTextMessageBody(text: text)
-
-    // 创建单聊消息。
-    let message = EMChatMessage(
-        conversationID: userId,
-        body: body,
-        ext: nil
-    )
-    message.chatType = .chat
-
-    // 设置回调环境标识。传入 nil 时使用默认回调路由。
-    message.webhookEnv = webhookEnv
-
-    // 发送消息。
-    EMClient.shared().chatManager?.send(
-        message,
-        progress: nil,
-        completion: { sentMessage, error in
-            if let error = error {
-                print("发送失败：\(error.errorDescription ?? "未知错误")")
-                return
-            }
-
-            print("发送成功，消息 ID：\(sentMessage?.messageId ?? "")")
-        }
-    )
-}
-```
-
-**回调环境命中规则**
-
-| 场景                                     | 路由结果                                                     |
-| :--------------------------------------- | :----------------------------------------------------------- |
-| 携带环境值且命中有效路由           | 按该环境值路由至对应的回调地址。                             |
-| 携带环境值但未命中有效路由           | **不触发回调**，控制台中的 `default` 兜底配置在此场景下 **不生效**。 |
-| 未携带环境值                         | 自动路由至 `default` 环境对应的回调地址。                    |
-| 同一消息需同时触发发送前与发送后回调 | 两个阶段必须使用 **相同的环境值**。例如，发送前配置 `test -> url1`，发送后配置 `test -> url2`，则消息中携带 `test` 即可同时生效于两阶段。 |
-
-
 ## 接口列表
 
 | API 名称 | 所属模块/类型 | 说明 |
@@ -1358,5 +1263,3 @@ func sendTextMessage(
 | [`appendBody:`](#发送复合消息) | `EMChatMessage` | 在有序列表末尾追加消息体。 |
 | [`contentType`](#发送复合消息) | `EMChatMessage` | 获取整条消息的内容类型。 |
 | [`sendMessage:progress:completion:`](#发送过程回调) | `IEMChatManager` | 发送消息并获取总上传进度和发送结果。 |
-</HideSection>
-

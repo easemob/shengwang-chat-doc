@@ -60,7 +60,6 @@ const documentV5Sidebar = [
       { text: '消息扩展', link: 'message_extension.html' },    
       { text: '置顶消息', link: 'message_pin.html'},         
       { text: '只投在线用户', link: 'message_deliver_only_online.html'},
-      { text: '获取消息流量统计', link: 'message_traffic_statis.html', only: ['android', 'ios'] },
         ],
     except: ['server-side', 'applet']
       },
@@ -921,7 +920,6 @@ const documentV5Sidebar = [
                 { text: '话题内消息操作', link: 'callback_thread.html' }
               ]
             },
-            { text: '历史版本（群组与聊天室操作消息）', link: 'callback_group_room_old.html' }, 
             ]
           },
           { text: '离线推送回调', link: 'callback_offline_push.html' },

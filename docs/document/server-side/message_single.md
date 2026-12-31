@@ -1,7 +1,3 @@
----
-show_callback_route: false
----
-
 # 发送单聊消息
 
 ## 功能说明
@@ -901,85 +897,9 @@ curl -X POST -i 'https://XXXX/app-id/{app_id}/messages/users' \
 | `sync_device`   | Bool   | 否       | 消息发送成功后，是否将消息同步到发送方的所有在线设备。<br/> - `true`：是；<br/> - （默认）`false`：否。   |
 | `roam_ignore_users`   | List   | 否 | 设置哪些用户拉漫游消息时拉不到该消息。|
 | `routetype`     | String | 否       | 若传入该参数，其值为 `ROUTE_ONLINE`，表示接收方只有在线时才能收到消息，若接收方离线则无法收到消息。若不传入该参数，无论接收方在线还是离线都能收到消息。 |
-| `ext`   | JSON   | 否       | 消息支持扩展字段，可添加自定义信息。不能对该参数传入 `null`。同时，推送通知也支持自定义扩展字段，详见 [APNs 自定义显示](/document/ios/push_display_field.html) 和 [Android 推送字段说明](/document/android/push/push_display_field.html)。 |
+| `ext`   | JSON   | 否       | 消息支持扩展字段，可添加自定义信息。不能对该参数传入 `null`。同时，推送通知也支持自定义扩展字段，详见 [APNs 自定义显示](/document/ios/push/push_display_field.html) 和 [Android 推送字段说明](/document/android/push/push_display_field.html)。 |
 | `ext.em_ignore_notification` | Bool   | 否 | 是否发送静默消息：<br/> - `true`：是；<br/> - （默认）`false`：否。<br/> 发送静默消息指用户离线时，即时通讯 IM 服务不会通过第三方厂商的消息推送服务向该用户的设备推送消息通知。因此，用户不会收到消息推送通知。当用户再次上线时，会收到离线期间的所有消息。发送静默消息和免打扰模式下均为不推送消息，区别在于发送静默消息为发送方设置不推送消息，而免打扰模式为接收方设置在指定时间段内不接收推送通知。|
 
 #### 响应说明
 
 该节中的请求方式与各类型消息一致，响应示例和响应字段说明也相同。详见 [发送文本消息](#发送文本消息) 中的“响应示例”和“响应字段”。
-
-## 可选增强功能
-
-<HideSection :show="$frontmatter.show_callback_route">
-
-### 发消息时设置回调路由
-
-回调路由允许你在同一个 App ID 下，将不同消息按回调环境维度分别投递到不同的回调地址。发送消息时，你可以在消息中携带回调环境字段（如 `dev`、`test`、`prod`），IM 服务器收到消息后，根据该字段匹配控制台中配置的 [回调路由规则](/product/console/basic_webhook.html#配置消息回调规则)，并将当前消息回调至对应的 [发送前回调](/document/server-side/callback_presending.html) 或 [发送后回调](/document/server-side/callback_postsending.html) 地址。
-
-:::tip
-目前，该功能仅面向国内 1 区和国内 2 区开放。
-:::
-
-**适用场景**
-
-| 场景               | 说明                                                         |
-| :----------------- | :----------------------------------------------------------- |
-| 多环境隔离     | 同一 App ID 下区分开发、测试、生产环境，消息分别回调至各自的服务地址。 |
-| 灰度发布      | 部分消息回调至新链路验证，其余消息仍走旧链路。               |
-| 多业务线分流   | 不同业务模块的消息回调至各自的审核、风控或同步服务。         |
-| 降低发送前时延 | 避免消息先统一回调至一个入口，再由业务服务器二次转发。       |
-
-**适用范围**
-
-| 回调类型    | 生效范围       | 说明      |
-| :------------- | :------- | :---------------- |
-| [发送前回调](/document/server-side/callback_presending.html) | 仅对 **SDK 发送的消息** 生效（不支持群组/聊天室的定向消息）。 | 消息下发给目标用户前，你的服务器可判断是否拦截或修改消息内容。 |
-| [发送后回调](/document/server-side/callback_postsending.html) | 对 **SDK 和 REST API 发送的消息** 均生效。  | 消息成功发送后，通知你的服务器。   |
-
-**工作流程**
-
-1. 在控制台为发送前回调或发送后回调 [回调路由规则](/document/server-side/callback_presending.html#回调规则)。
-2. 客户端发送消息时，设置回调环境值。
-3. IM 服务器收到消息后，根据消息中的回调环境值匹配当前阶段的回调地址。
-4. 命中有效路由后，服务器将回调请求发送到对应地址。
-
-**示例代码**
-
-发送消息时，可通过 `env` 参数设置回调环境。例如，调用 RESTful 发送单聊的文本消息时设置回调环境字段 `env`：
-
-```shell
-# 将 <YourAppToken> 替换为你在服务端生成的 App Token
-
-curl -X POST -i 'https://XXXX/app-id/{app_id}/messages/users' \
--H 'Content-Type: application/json' \
--H 'Accept: application/json' \
--H 'Authorization: Bearer <YourAppToken>'  \
--d '{
-  "from": "user1",
-  "to": ["user2"],
-  "type": "txt",
-  "roam_ignore_users": [],
-  "body": {
-    "msg": "testmessages"
-    },
-  "ext": {
-      "em_ignore_notification": true
-    },
-  "env": "dev"  
-  }'
-```
-
-| 参数 |类型 | 是否必需 | 说明 |
-| :--- | :--- |  :--- | :--- |
-| `env` | String | 否 | 回调环境值。回调环境仅支持字母和数字，长度不超过 8 个字符。服务器根据该值匹配控制台中的回调路由。建议与控制台中配置的回调环境保持一致，例如 `dev`、`test`、`prod`。 |
-
-**消息中的回调环境字段命中规则**
-
-| 场景                                     | 路由结果                                                     |
-| :--------------------------------------- | :----------------------------------------------------------- |
-| 携带环境值且命中有效路由           | 按该环境值路由至对应的回调地址。                             |
-| 携带环境值但未命中有效路由           | **不触发回调**，控制台中的 `default` 兜底配置在此场景下 **不生效**。 |
-| 未携带环境值                         | 自动路由至 `default` 环境对应的回调地址。                    |
-| 同一消息需同时触发发送前与发送后回调 | 两个阶段必须使用 **相同的环境值**。例如，发送前配置 `test -> url1`，发送后配置 `test -> url2`，则消息中携带 `test` 即可同时生效于两阶段。 |
-
-</HideSection>

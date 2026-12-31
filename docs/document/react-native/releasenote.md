@@ -185,7 +185,6 @@ SDK 补充会话展示信息和批量删除会话能力：
 - 依赖的原生 SDK 升级：
   - `iOS` 升级至 4.22.0
   - `Android` 升级至 4.22.0
-<!-- - 支持 [语音转文字功能](/docs/value-added/stt/voice_to_text_rn.html)。 -->
 - 支持图片消息分层资源管理及相关处理逻辑优化：
   - 新增 [“大图”资源类型](/docs/v4/react-native/message_send.html#发送图片消息)，用于区分原图与压缩后的图片资源。
   - 优化 [非原图发送场景下的图片处理逻辑](/docs/v4/react-native/message_send.html#发送图片消息)。

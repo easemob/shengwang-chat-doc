@@ -184,7 +184,6 @@ SDK 补充会话展示信息和批量删除会话能力：
   - iOS SDK 升级至 4.22.2。
   - Android SDK 升级至 4.22.1。
 - iOS 支持 Swift Package Manager（SPM）集成，与 CocoaPods 方式并存；SPM 方式下原生 SDK 通过 Swift 包 `HyphenateChat_iOS`（4.22.2）依赖。
-<!-- - 支持 [语音转文字功能](/docs/value-added/stt/voice_to_text_flutter.html)。 -->
 - 支持图片消息分层资源管理及相关处理逻辑优化：
   - 新增 [“大图”资源类型](/docs/v4/flutter/message_send.html#发送图片消息)，用于区分原图与压缩后的图片资源。
   - 优化 [非原图发送场景下的图片处理逻辑](/docs/v4/flutter/message_send.html#发送图片消息)。

@@ -1,7 +1,5 @@
 ﻿---
 title: iOS IM SDK 更新日志
-show_search_search: false
-show_callback_route: false
 ---
 
 ## v5.2.0 Dev 2026-11-5
@@ -129,7 +127,7 @@ SDK 补充会话列表监听、会话展示信息、批量删除会话和本地�
 **消息接口调整**
 
 - 文件和图片消息体移除基于 `NSData` 的初始化方式，统一使用本地路径创建消息体，例如 `initWithLocalPath:displayName:`。
-- 历史消息获取、本地消息搜索和服务端消息搜索接口统一使用保留的异步或分页接口。
+- 历史消息获取和本地消息搜索接口统一使用保留的异步或分页接口。
 - 消息修改、消息重发及合并消息附件下载解析等能力统一使用保留的异步接口。
 - Reaction 相关接口统一通过保留的方法或属性读取数据，并移除已废弃的旧接口。
 - `EMStreamChunk` 不再公开 `sequenceNumber`，使用 `isComplete` 判断流式消息是否已经完成。
@@ -228,30 +226,11 @@ SDK 补充会话列表监听、会话展示信息、批量删除会话和本地�
 
 ## v4.24.0 Dev 2026-7-10（开发版）
 
-<HideSection :show="$frontmatter.show_server_search">
-
-#### 新增功能
-
-支持 [服务端消息搜索](/value-added/search/message_search_ios.html)，可根据关键词组合、会话 ID、消息类型、时间范围及消息内容或扩展属性进行筛选。，详见 [开通说明](/product/console/purchase_value_added.html#消息搜索)。
-
-消息搜索默认不支持扩展字段 `ext`，如需支持该字段搜索，请联系商务经理。
-
-</HideSection>
-
 #### 修复
 
 - 修复登录拉取离线消息期间，因执行断开 IM 长连接操作而偶现的 Crash。
-- 修复部分场景下，语音文件转文字功能失败的问题
 
 ## v4.23.0 Dev 2026-6-10（开发版）
-
-<HideSection :show="$frontmatter.show_callback_route">
-
-#### 新增特性
-
-支持 [为消息配置回调路由标识，使消息可按指定路由触发发送前回调和发送后回调](/docs/v4/ios/message_send.html#发消息时设置回调路由)。目前，该功能仅面向国内 1 区和国内 2 区开放。
-
-</HideSection>
 
 #### 优化
 
@@ -288,10 +267,6 @@ SDK 补充会话列表监听、会话展示信息、批量删除会话和本地�
 - 废弃初始化好友对象的方法 `EMContact#initWithUserId:remark:`，使用 `EMContact#initWithUserId:remark:createAt:` 替代。
 
 ## v4.21.0 Dev 2026-4-28（开发版）
-
-#### 新增特性
-
-新增 [语音转文字功能](/value-added/stt/voice_to_text_android.html)。
 
 #### 优化
 
